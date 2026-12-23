@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy Birthday Honey Bun!</title>
-<meta name="claude:search" content="An illustrated birthday card website for Honey Bun. A cute chibi artist with brown skin and a big hair bun paints a birthday cake at her easel. Blow out the painted candles for confetti, use birthday coupons, play a silly six-question quiz and read a short letter. Pink, playful and hand-drawn in style.">
+<meta name="claude:search" content="An illustrated birthday card website for Honey Bun. A cute chibi artist with brown skin and a big hair bun paints a birthday cake at her easel. Blow out the painted candles for confetti, swipe through three trivia cards on vocal stims, sharks and sea animal sizes, and play a silly six-question quiz. Pink, playful and hand-drawn in style.">
 <meta property="og:title" content="Happy Birthday Honey Bun!">
 <meta property="og:description" content="There's cake. Come blow out your candles.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Cpath d='M0 13C-20-2-13-20 0-9 13-20 20-2 0 13Z' fill='%23e0244e'/%3E%3C/svg%3E">
@@ -42,13 +42,6 @@ button:disabled{cursor:default;opacity:.55}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:420px}}
 
-/* places */
-.places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.places li{background:var(--card);border-radius:28px;padding:20px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center}
-.places b{display:block;font-size:19px;line-height:1.25;margin-bottom:2px}
-.places span{color:var(--sub);font-size:16px}
-.ic{width:64px;height:64px;stroke:var(--plum);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
-
 /* quiz */
 .qz .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
 @media(max-width:760px){.qz .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -70,15 +63,36 @@ button:disabled{cursor:default;opacity:.55}
 /* birthday */
 .flags{display:block;width:100%;height:58px}
 .hero{padding-top:clamp(12px,2vw,28px)}
-.places li{grid-template-columns:64px minmax(0,1fr) auto}
-.places button{min-height:44px;padding:0 16px;font-size:16px}
-.places li.used{background:var(--mint);color:var(--plum)}
-.places li.used span{color:var(--plum)}
-.places li.used button{background:var(--plum);border-color:var(--plum);color:#fff}
-.deep{background:var(--deep);color:#ffe6ef}
-.deep h2{color:#fff}
-.letter{font-size:clamp(18px,2vw,22px)}
-.letter .sig{font:400 26px/1.3 "Mochiy Pop One",system-ui,sans-serif;color:#ffb3c9;margin:0}
+
+.soft{background:var(--soft)}
+#scene{overflow:visible}
+
+/* trivia */
+.tabs{display:flex;gap:8px;margin:0 0 16px}
+.tabs button{flex:1 1 0;min-height:48px;padding:6px 8px;font-size:16px;line-height:1.15}
+.tabs button[aria-current=true]{background:var(--red);border-color:var(--red);color:var(--onred)}
+.slides{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:32px;overscroll-behavior-x:contain}
+.slides::-webkit-scrollbar{display:none}
+.slides:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.slides article{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;background:var(--card);border-radius:32px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.pic{display:block;width:100%;height:100%;min-height:300px}
+.slides article>svg{background:var(--pb)}
+.txt{padding:clamp(20px,3vw,40px)}
+.txt h3{font-size:clamp(20px,2.4vw,26px);line-height:1.3;margin:0 0 16px}
+.opts{display:grid;gap:10px;margin-bottom:16px}
+.opts button{justify-content:flex-start;text-align:left;line-height:1.25;padding:10px 20px}
+.opts button:disabled{opacity:.6}
+.opts button.hit{background:var(--mint);border-color:var(--mint);color:var(--plum);opacity:1}
+.opts button.miss{border-color:var(--red);color:var(--red);opacity:1}
+.why p{margin:0 0 .8em}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.3}
+.bars div{display:flex;justify-content:space-between;gap:12px}
+.bars i{display:block;height:12px;border-radius:6px;background:#a98be0;margin-top:3px}
+.bars li:first-child i{background:var(--red)}
+.nav{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:16px}
+.nav button{width:52px;height:52px;min-height:52px;padding:0}
+.nav svg{width:24px;height:24px}
+@media(max-width:760px){.slides article{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.pic{height:220px;min-height:0}}
 
 /* motion */
 .fl,.flame,.bounce{transform-box:fill-box;transform-origin:center;animation:fl 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
@@ -157,7 +171,7 @@ button:disabled{cursor:default;opacity:.55}
       <text id="say" x="443" y="75" text-anchor="middle" font-family="'Mochiy Pop One',system-ui,sans-serif" font-size="22" fill="#4a1830">Make a wish!</text>
 
       <!-- the birthday girl -->
-      <g class="bounce" stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <g id="girl" class="bounce" stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
         <path d="M142 62 L250 104" stroke-width="12"/><path d="M142 62 L250 104" stroke="#9fe3cc" stroke-width="5"/>
         <path d="M144 70 Q124 66 118 50 Q136 46 150 57Z" fill="#a98be0" stroke-width="4"/>
         <circle cx="196" cy="86" r="43" fill="#3a2020"/>
@@ -214,24 +228,64 @@ button:disabled{cursor:default;opacity:.55}
   </div>
 </section>
 
-<section class="band soft" style="background:var(--soft)">
+<section class="band soft" id="trivia">
   <div class="wrap">
-    <h2>Your birthday coupons</h2>
-    <p>Good today and any day after. Tap one when you want to use it.</p>
-    <ul class="places" id="coupons">
-      <li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54C2 32 10 8 32 22 54 8 62 32 32 54Z" fill="#e0244e"/><path d="M18 27q2-6 8-5" stroke="#fff" fill="none"/></svg>
-        <div><b>One giant hug</b><span>No time limit. You let go first.</span></div></li>
-      <li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 48 L50 48 L50 30 L14 20Z" fill="#a98be0"/><path d="M14 20 L50 30 L50 23 Q34 10 14 20Z" fill="#fffaf2"/><path d="M10 40H50" stroke="#fffaf2" fill="none"/><circle cx="33" cy="14" r="5" fill="#e0244e"/></svg>
-        <div><b>The biggest slice</b><span>Corner, middle, extra frosting. Your pick.</span></div></li>
-      <li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 32Q14 17 24 24 31 10 38 23 50 16 51 32Z" fill="#ffe27a"/><path d="M22 31q3-8 9 0M34 31q4-9 9 0" fill="none"/><path d="M7 32H57Q55 54 40 56H24Q9 54 7 32Z" fill="#e0244e"/><path d="M42 24 L58 6M47 26 L62 11" fill="none"/></svg>
-        <div><b>Your favorite dinner</b><span>Cooked or delivered. You choose.</span></div></li>
-      <li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="34" rx="6" fill="#9fe3cc"/><path d="M27 21 L41 29 L27 37Z" fill="#fff"/><path d="M22 55H42M32 46V55" fill="none"/></svg>
-        <div><b>You pick the movie</b><span>Zero complaints from the audience.</span></div></li>
-      <li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M38 8A25 25 0 1 0 57 42 21 21 0 0 1 38 8Z" fill="#ffe27a"/><path d="M44 18H54L44 30H54" fill="none"/></svg>
-        <div><b>A guilt-free nap</b><span>Blanket included. Nobody will wake you.</span></div></li>
-      <li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="28" width="46" height="29" rx="4" fill="#ffb3c9"/><rect x="5" y="18" width="54" height="12" rx="4" fill="#e0244e"/><path d="M32 18V57" stroke="#ffe27a" stroke-width="7"/><path d="M32 18Q12 14 20 6 28 2 32 18 36 2 44 6 52 14 32 18Z" fill="#ffe27a"/></svg>
-        <div><b>One wild card</b><span>Anything you like. You make the rules.</span></div></li>
-    </ul>
+    <h2>Honey Bun trivia</h2>
+    <div class="tabs" id="tabs">
+      <button type="button" id="tab-0" aria-current="true">Vocal stims</button>
+      <button type="button" id="tab-1">Sharks</button>
+      <button type="button" id="tab-2">Sea sizes</button>
+    </div>
+    <div class="slides" id="slides" tabindex="0" role="group" aria-label="Trivia cards">
+      <article style="--pb:#ffe27a">
+        <svg class="pic" viewBox="40 30 330 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Honey Bun humming, with music notes around her">
+          <use href="#girl"/>
+          <g fill="#e0244e" stroke="#4a1830" stroke-width="3" stroke-linejoin="round"><path class="fl" d="M330 92V56L354 50V84A9 8 0 1 1 347 77V63L337 66V92A9 8 0 1 1 330 85Z"/><path class="fl" style="--d:-1.4s" d="M66 128V88H73Q76 100 86 104 80 108 73 104V128A9 8 0 1 1 66 121Z"/></g>
+          <path d="M322 176q10 -12 20 0t20 0M328 204q8 -10 16 0t16 0" fill="none" stroke="#4a1830" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div class="txt" data-k="0"></div>
+      </article>
+      <article style="--pb:#8fd3ee">
+        <svg class="pic" viewBox="0 0 330 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A smiling chibi shark">
+          <path d="M-660 232Q-580 214 -495 232T-330 232T-165 232T0 232T165 232T330 232T495 232T660 232T990 232V1200H-660Z" fill="#ffe2a6"/>
+          <g class="fl" style="--d:-1s" stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M242 142Q268 118 292 84 302 122 284 148 300 172 294 202 262 188 240 166Z" fill="#6f8fb5"/>
+            <path d="M138 88Q152 48 188 38 184 70 204 96Z" fill="#6f8fb5"/>
+            <path d="M40 154C40 104 96 78 150 80 204 82 238 118 260 152 236 192 196 218 146 218 88 218 40 200 40 154Z" fill="#6f8fb5"/>
+            <path d="M44 168Q100 184 150 170 206 158 252 160 228 196 192 210 100 232 56 192 47 182 44 168Z" fill="#fff" stroke-width="4"/>
+            <path d="M158 188Q170 226 206 236 208 206 192 182Z" fill="#6f8fb5"/>
+            <path d="M66 180Q90 206 118 182Z" fill="#8e1f35" stroke-width="4"/><path d="M76 184l6 8 6 -7 6 8 6 -7" fill="none" stroke="#fff" stroke-width="4"/>
+            <path d="M168 128v22M182 126v24M196 128v20" fill="none" stroke-width="4"/>
+            <g stroke="none"><ellipse cx="78" cy="142" rx="10" ry="13" fill="#34171b"/><ellipse cx="128" cy="142" rx="10" ry="13" fill="#34171b"/><circle cx="82" cy="137" r="4" fill="#fff"/><circle cx="132" cy="137" r="4" fill="#fff"/><ellipse cx="58" cy="162" rx="10" ry="6" fill="#ff8fb0"/><ellipse cx="148" cy="162" rx="10" ry="6" fill="#ff8fb0"/></g>
+          </g>
+          <g fill="none" stroke="#fff" stroke-width="4"><circle cx="34" cy="88" r="9"/><circle cx="52" cy="60" r="6"/><circle cx="286" cy="44" r="8"/></g>
+        </svg>
+        <div class="txt" data-k="1"></div>
+      </article>
+      <article style="--pb:#5f7fd0">
+        <svg class="pic" viewBox="0 0 330 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A big whale, a middle-sized squid and a tiny fish">
+          <g stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+            <g class="fl">
+              <path d="M250 128Q276 118 274 84 292 94 298 104 308 90 324 88 322 128 288 142 282 172 236 186Z" fill="#a9c8f5"/>
+              <path d="M22 140C22 92 72 72 128 76 190 80 220 116 262 126 262 178 206 212 130 212 62 212 22 186 22 140Z" fill="#a9c8f5"/>
+              <path d="M24 156Q90 176 160 168 158 196 130 212 40 212 24 156Z" fill="#fff" stroke-width="4"/>
+              <path d="M54 170q4 18 14 28M82 174q4 18 12 32M110 175q3 16 8 32" fill="none" stroke-width="3"/>
+              <path d="M150 178Q160 216 194 224 198 194 184 172Z" fill="#a9c8f5"/>
+              <g stroke="none"><ellipse cx="78" cy="136" rx="10" ry="13" fill="#34171b"/><circle cx="82" cy="131" r="4" fill="#fff"/><ellipse cx="100" cy="154" rx="11" ry="6" fill="#ff8fb0"/></g>
+              <path d="M112 66Q112 44 92 42M116 66Q116 44 136 42" fill="none" stroke="#fff" stroke-width="6"/>
+            </g>
+            <g stroke-width="3"><path d="M250 246l14 -10v20Z" fill="#ffe27a"/><ellipse cx="236" cy="246" rx="17" ry="11" fill="#ffe27a"/><circle cx="229" cy="244" r="2" fill="#4a1830"/></g>
+            <g stroke-width="4"><path d="M92 252q14 -8 24 2t24 0M92 260q14 0 24 6t22 2" fill="none" stroke="#ff8fb0" stroke-width="6"/><path d="M96 244Q66 238 40 256 66 274 96 268Z" fill="#ff8fb0"/><circle cx="84" cy="254" r="3" fill="#4a1830"/></g>
+          </g>
+        </svg>
+        <div class="txt" data-k="2"></div>
+      </article>
+    </div>
+    <div class="nav">
+      <button type="button" id="prev" aria-label="Previous trivia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span id="pos">1 of 3</span>
+      <button type="button" id="next" aria-label="Next trivia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
   </div>
 </section>
 
@@ -252,16 +306,6 @@ button:disabled{cursor:default;opacity:.55}
       <div id="fb" aria-live="polite"></div>
       <button id="nextq" type="button" hidden>Next</button>
     </div>
-  </div>
-</section>
-
-<section class="band deep">
-  <div class="wrap letter">
-    <!-- Make this part yours: add a memory, a joke, your name. -->
-    <h2>Dear Honey Bun,</h2>
-    <p>Happy birthday! You make ordinary days feel warm and sweet, and the world is a lot more fun with you in it.</p>
-    <p>I hope this year brings you good food, big laughs, plenty of rest, and every single thing you wished for on those candles.</p>
-    <p class="sig">Love you lots!</p>
   </div>
 </section>
 
@@ -292,29 +336,68 @@ button:disabled{cursor:default;opacity:.55}
     if (out) party();
   });
 
-  // coupons, remembered in this browser
-  let used = {};
-  try { used = JSON.parse(localStorage.getItem('honeybun-coupons')) || {}; } catch {}
-  [...$('coupons').children].forEach((li, k) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.id = 'coupon-' + k;
-    const name = li.querySelector('b').textContent;
-    const draw = () => {
-      li.classList.toggle('used', !!used[k]);
-      b.textContent = used[k] ? 'Used!' : 'Use it';
-      b.setAttribute('aria-label', `${b.textContent} ${name}`);
-      b.setAttribute('aria-pressed', String(!!used[k]));
-    };
-    b.addEventListener('click', () => {
-      used[k] = !used[k];
-      if (used[k]) party(18);
-      try { localStorage.setItem('honeybun-coupons', JSON.stringify(used)); } catch {}
-      draw();
-    });
-    li.append(b);
-    draw();
+  // trivia: a = index of the right answer
+  const T = [
+    { q: 'Humming, squeaking, repeating a word that just sounds good. What are vocal stims good for?',
+      o: ['Warming up to sing', 'Feeling good and handling big feelings', 'Nothing, they are random'], a: 1,
+      why: "Stimming can soothe you, help you focus, or let happiness out. Autistic adults in studies describe it as a helpful way to manage feelings, and plenty of other people hum and sing to themselves too. So keep making your little sounds, Honey Bun." },
+    { q: 'Which has been on Earth the longest?',
+      o: ['Trees', 'Dinosaurs', 'Sharks'], a: 2,
+      why: 'Shark-like scales turn up in rocks about 450 million years old. The first trees came along roughly 390 million years ago, and dinosaurs only about 240 million years ago.' },
+    { q: 'Which of these grows the longest?',
+      o: ['Giant squid', 'Blue whale', 'Whale shark'], a: 1,
+      why: "The blue whale is the biggest animal known to have ever lived. Here's how long each one can get, drawn to scale:",
+      bars: [['Blue whale', 98], ['Whale shark', 60], ['Giant squid', 43], ['Orca', 32], ['Great white shark', 20], ['Vaquita, the smallest porpoise', 5]] }
+  ];
+  document.querySelectorAll('.txt').forEach(box => {
+    const k = +box.dataset.k, t = T[k];
+    box.innerHTML = `<h3>${t.q}</h3><div class="opts">${t.o.map((o, n) => `<button type="button" id="t${k}-${n}">${o}</button>`).join('')}</div><div class="why" aria-live="polite"></div>`;
+    const bs = [...box.querySelectorAll('button')];
+    bs.forEach((b, n) => b.addEventListener('click', () => {
+      const right = n === t.a;
+      bs.forEach(x => { x.disabled = true; });
+      bs[t.a].classList.add('hit');
+      if (!right) b.classList.add('miss');
+      box.querySelector('.why').innerHTML = `<p><b>${right ? 'Yes!' : `The answer: ${t.o[t.a].toLowerCase()}.`}</b> ${t.why}</p>` +
+        (t.bars ? `<ul class="bars">${t.bars.map(([n, f]) => `<li><div><span>${n}</span><b>${f} ft</b></div><i style="width:${f / .98}%"></i></li>`).join('')}</ul>` : '');
+      if (right) party(24);
+    }));
   });
+
+  // swipe, tabs, arrows
+  const slides = $('slides'), tabs = [...$('tabs').children];
+  let at = 0, goal = null; // goal: the card an arrow or tab is scrolling to
+  const fit = () => { slides.style.height = slides.children[at].offsetHeight + 'px'; };
+  const mark = k => {
+    at = k;
+    tabs.forEach((b, n) => b.setAttribute('aria-current', String(n === k)));
+    $('pos').textContent = `${k + 1} of ${tabs.length}`;
+    $('prev').disabled = k === 0;
+    $('next').disabled = k === tabs.length - 1;
+    fit();
+  };
+  const go = k => {
+    k = Math.max(0, Math.min(tabs.length - 1, k));
+    goal = k;
+    mark(k);
+    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    slides.scrollTo({ left: slides.children[k].offsetLeft - slides.children[0].offsetLeft, behavior: calm ? 'auto' : 'smooth' });
+  };
+  slides.addEventListener('scroll', () => {
+    const x = slides.scrollLeft / (slides.clientWidth + 16), k = Math.round(x);
+    if (goal !== null) { if (Math.abs(x - goal) < .02) goal = null; return; }
+    if (k !== at) mark(k);
+  }, { passive: true });
+  for (const ev of ['pointerdown', 'touchstart', 'wheel']) slides.addEventListener(ev, () => { goal = null; }, { passive: true });
+  const cardSize = new ResizeObserver(fit);
+  [...slides.children].forEach(a => cardSize.observe(a));
+  tabs.forEach((b, k) => b.addEventListener('click', () => go(k)));
+  $('prev').addEventListener('click', () => go(at - 1));
+  $('next').addEventListener('click', () => go(at + 1));
+  slides.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(at + (e.key === 'ArrowRight' ? 1 : -1)); }
+  });
+  mark(0);
 
   // quiz
   const Q = [
