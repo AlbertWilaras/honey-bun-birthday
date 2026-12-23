@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Honey Bun!</title>
+<meta name="claude:search" content="An illustrated birthday card website for Honey Bun. A cute chibi artist with brown skin and a big hair bun paints a birthday cake at her easel. Blow out the painted candles for confetti, use birthday coupons, play a silly six-question quiz and read a short letter. Pink, playful and hand-drawn in style.">
+<meta property="og:title" content="Happy Birthday Honey Bun!">
+<meta property="og:description" content="There's cake. Come blow out your candles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Cpath d='M0 13C-20-2-13-20 0-9 13-20 20-2 0 13Z' fill='%23e0244e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffd3e2,#3b1729);--soft:light-dark(#fff4f8,#2b1020);--card:light-dark(#fff,#4c2038);
+  --ink:light-dark(#4a1830,#ffe6ef);--sub:light-dark(#7d3b5b,#f4bcd1);
+  --red:light-dark(#e0244e,#ff6f8e);--onred:light-dark(#fff,#2b1020);
+  --mint:#9fe3cc;--plum:#4a1830;--cream:#fffaf2;--pink:#ffb3c9;--yel:#ffe27a;
+  --deep:light-dark(#4a1830,#1f0914)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Mochiy Pop One",system-ui,sans-serif;font-weight:400;margin:0 0 .45em}
+h1{font-size:clamp(34px,5.6vw,52px);line-height:1.05}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.1}
+p{margin:0 0 1em;max-width:62ch}
+b{font-weight:700}
+a{color:inherit;text-underline-offset:3px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,48px);align-items:center}
+.lede{font-size:clamp(17px,1.7vw,20px)}
+.note{font-size:15px;color:var(--sub)}
+.hero svg{display:block;width:100%;height:auto;max-height:min(72vh,560px)}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:700 17px/1 "Zen Maru Gothic",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.red,button.red{background:var(--red);border-color:var(--red);color:var(--onred)}
+button:disabled{cursor:default;opacity:.55}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:420px}}
+
+/* places */
+.places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.places li{background:var(--card);border-radius:28px;padding:20px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center}
+.places b{display:block;font-size:19px;line-height:1.25;margin-bottom:2px}
+.places span{color:var(--sub);font-size:16px}
+.ic{width:64px;height:64px;stroke:var(--plum);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+
+/* quiz */
+.qz .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.qz .wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:32px;padding:clamp(22px,3vw,36px)}
+.dots{display:flex;gap:8px;margin-bottom:14px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);opacity:.45}
+.dots i.now{opacity:1}
+.dots i.ok{background:var(--mint);border-color:var(--mint);opacity:1}
+.dots i.no{background:var(--red);border-color:var(--red);opacity:1}
+#prog{font-size:15px;color:var(--sub);margin-bottom:6px}
+#q{font-size:clamp(19px,2vw,22px);line-height:1.45;font-weight:700;min-height:3em}
+.ans{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.ans button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+#fb{min-height:1.6em}
+#fb p{margin:0 0 14px}
+#fb .yes{color:light-dark(#137a5a,#9fe3cc)}
+#fb .nope{color:var(--red)}
+
+/* birthday */
+.flags{display:block;width:100%;height:58px}
+.hero{padding-top:clamp(12px,2vw,28px)}
+.places li{grid-template-columns:64px minmax(0,1fr) auto}
+.places button{min-height:44px;padding:0 16px;font-size:16px}
+.places li.used{background:var(--mint);color:var(--plum)}
+.places li.used span{color:var(--plum)}
+.places li.used button{background:var(--plum);border-color:var(--plum);color:#fff}
+.deep{background:var(--deep);color:#ffe6ef}
+.deep h2{color:#fff}
+.letter{font-size:clamp(18px,2vw,22px)}
+.letter .sig{font:400 26px/1.3 "Mochiy Pop One",system-ui,sans-serif;color:#ffb3c9;margin:0}
+
+/* motion */
+.fl,.flame,.bounce{transform-box:fill-box;transform-origin:center;animation:fl 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.flame{transform-origin:50% 100%;animation:flick .7s ease-in-out infinite;animation-delay:var(--d,0s)}
+.out .flame{display:none}
+.smoke{display:none}.out .smoke{display:inline}
+.bounce{transform-origin:50% 100%;animation:bob 2.4s ease-in-out infinite}
+.wave{transform-origin:252px 340px;animation:wv 1.4s ease-in-out infinite}
+.bit{position:fixed;top:-30px;z-index:9;width:var(--s);height:var(--s);pointer-events:none;animation:drop var(--t) linear var(--w) both}
+@keyframes fl{50%{transform:translateY(-10px) scale(1.08)}}
+@keyframes flick{50%{transform:scale(.86,1.12)}}
+@keyframes bob{50%{transform:scale(1.015,.98)}}
+@keyframes wv{50%{transform:rotate(-5deg)}}
+@keyframes drop{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.fl,.flame,.bounce,.wave{animation:none}.bit{display:none}}
+</style>
+</head>
+<body>
+
+<svg class="flags" aria-hidden="true">
+  <defs><pattern id="fp" width="200" height="58" patternUnits="userSpaceOnUse">
+    <path d="M6 5H44L25 48Z" fill="#e0244e"/><path d="M56 5H94L75 48Z" fill="#ffe27a"/><path d="M106 5H144L125 48Z" fill="#9fe3cc"/><path d="M156 5H194L175 48Z" fill="#a98be0"/>
+    <path d="M0 5H200" stroke="#4a1830" stroke-width="4"/>
+  </pattern></defs>
+  <rect width="100%" height="58" fill="url(#fp)"/>
+</svg>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Happy Birthday <span style="white-space:nowrap">Honey Bun!</span></h1>
+      <p class="lede">Today is all about you. Your cake is fresh off the easel, and you have one very important job: <b>close your eyes, make a wish, and blow.</b></p>
+      <button class="red" id="blow" type="button">Blow out the candles</button>
+    </div>
+
+    <svg id="scene" viewBox="0 0 600 480" role="img" aria-label="A cute chibi artist with brown skin and dark hair in a big bun, holding a palette and paintbrush, painting a purple birthday cake with three candles on an easel.">
+      <defs>
+        <path id="ht" d="M0 9 C-13 -1 -9 -14 0 -6 C9 -14 13 -1 0 9Z"/>
+        <path id="sp" d="M0 -12 Q1.6 -1.6 12 0 Q1.6 1.6 0 12 Q-1.6 1.6 -12 0 Q-1.6 -1.6 0 -12Z"/>
+      </defs>
+      <circle cx="300" cy="258" r="214" fill="var(--soft)"/>
+      <ellipse cx="300" cy="458" rx="236" ry="14" fill="#4a1830" opacity=".12"/>
+
+      <!-- easel and canvas -->
+      <g stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#d9975f">
+        <path d="M444 130 H458 V420 H444Z"/>
+        <path d="M384 384 H399 L380 456 H364Z M503 384 H518 L538 456 H522Z"/>
+        <rect x="346" y="150" width="210" height="226" rx="8" fill="#fffdf8"/>
+        <rect x="334" y="374" width="234" height="17" rx="6"/>
+      </g>
+      <path d="M364 176 Q400 158 450 168 T540 172 Q548 230 538 270 T540 356 Q480 366 430 358 T362 352 Q356 300 366 262 T364 176Z" fill="#c9efe3"/>
+      <path d="M366 318 Q450 306 538 320 L540 356 Q480 366 430 358 T362 352Z" fill="#ffc2d3"/>
+
+      <!-- the painted cake -->
+      <g transform="translate(148 52) scale(.68)">
+      <g stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M426 400 H466 L482 454 H410Z" fill="#fff"/>
+        <ellipse cx="446" cy="398" rx="116" ry="15" fill="#fff"/>
+        <path d="M356 316 H536 V382 Q536 396 520 396 H372 Q356 396 356 382Z" fill="#a98be0"/>
+        <path d="M356 312 Q356 304 366 304 H526 Q536 304 536 312 V334 Q525 350 514 334 Q502 322 491 338 Q480 356 468 338 Q457 322 446 338 Q435 354 424 338 Q412 322 401 338 Q390 352 378 334 Q367 324 356 334Z" fill="var(--cream)"/>
+        <path d="M388 256 H504 V304 H388Z" fill="#c3abef"/>
+        <path d="M388 252 Q388 244 398 244 H494 Q504 244 504 252 V268 Q494 282 484 268 Q475 258 465 271 Q456 284 446 271 Q436 258 427 271 Q417 282 408 268 Q398 260 388 268Z" fill="var(--cream)"/>
+        <g stroke-width="4"><rect x="408" y="208" width="12" height="38" rx="4" fill="#9fe3cc"/><rect x="440" y="202" width="12" height="44" rx="4" fill="#ffb3c9"/><rect x="472" y="208" width="12" height="38" rx="4" fill="#ffe27a"/></g>
+        <g stroke-width="3" fill="#ffb52e">
+          <path class="flame" d="M414 203 C402 193 410 185 414 174 C418 185 426 193 414 203Z"/>
+          <path class="flame" style="--d:-.3s" d="M446 197 C434 187 442 179 446 168 C450 179 458 187 446 197Z"/>
+          <path class="flame" style="--d:-.5s" d="M478 203 C466 193 474 185 478 174 C482 185 490 193 478 203Z"/>
+        </g>
+        <g class="smoke" fill="none" stroke="#b79aa8" stroke-width="4"><path d="M414 200 q-7 -8 0 -15 q7 -7 0 -14"/><path d="M446 194 q-7 -8 0 -15 q7 -7 0 -14"/><path d="M478 200 q-7 -8 0 -15 q7 -7 0 -14"/></g>
+      </g>
+      <g fill="var(--red)"><use href="#ht" x="401" y="370"/><use href="#ht" x="446" y="374"/><use href="#ht" x="491" y="370"/></g>
+      </g>
+
+      <!-- speech bubble -->
+      <path d="M336 26 H550 Q576 26 576 52 V80 Q576 106 550 106 H366 L302 142 L334 106 Q310 104 310 80 V52 Q310 26 336 26Z" fill="#fff" stroke="#4a1830" stroke-width="5" stroke-linejoin="round"/>
+      <text id="say" x="443" y="75" text-anchor="middle" font-family="'Mochiy Pop One',system-ui,sans-serif" font-size="22" fill="#4a1830">Make a wish!</text>
+
+      <!-- the birthday girl -->
+      <g class="bounce" stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M142 62 L250 104" stroke-width="12"/><path d="M142 62 L250 104" stroke="#9fe3cc" stroke-width="5"/>
+        <path d="M144 70 Q124 66 118 50 Q136 46 150 57Z" fill="#a98be0" stroke-width="4"/>
+        <circle cx="196" cy="86" r="43" fill="#3a2020"/>
+        <path d="M172 82 Q180 58 204 60 M184 98 Q206 100 216 80" fill="none" stroke="#6b4038" stroke-width="5"/>
+        <path d="M88 222 C78 92 314 92 304 222 C306 270 322 312 306 346 C284 366 108 366 86 346 C70 312 86 270 88 222Z" fill="#3a2020"/>
+        <path d="M160 126 Q196 142 232 126 L228 112 Q196 124 164 112Z" fill="var(--red)" stroke-width="4"/>
+
+        <path d="M168 412 V442 H186 V412 M206 412 V442 H224 V412" fill="#b97a50"/>
+        <ellipse cx="172" cy="448" rx="21" ry="11" fill="var(--red)"/><ellipse cx="220" cy="448" rx="21" ry="11" fill="var(--red)"/>
+
+        <path d="M140 344 Q104 364 118 392" fill="none" stroke-width="27"/><path d="M140 344 Q104 364 118 392" fill="none" stroke="#b97a50" stroke-width="17"/>
+        <path d="M160 316 H232 C240 350 262 388 272 414 Q196 436 120 414 C130 388 152 350 160 316Z" fill="#ffd257"/>
+        <path d="M124 404 Q196 426 268 404" fill="none" stroke="#fff" stroke-width="6"/>
+        <path d="M172 316 H220 L226 352 Q244 380 250 402 Q196 416 142 402 Q148 380 166 352Z" fill="#fff" stroke-width="4"/>
+        <path d="M176 366 H216 V380 Q196 394 176 380Z" fill="#ffb3c9" stroke-width="3"/>
+        <g stroke="none"><circle cx="186" cy="340" r="6" fill="#a98be0"/><circle cx="208" cy="350" r="4.5" fill="#e0244e"/><circle cx="228" cy="388" r="6" fill="#5fcdaa"/><circle cx="160" cy="390" r="4.5" fill="#ffb52e"/></g>
+
+        <g class="wave">
+          <path d="M250 344 Q296 350 316 312" fill="none" stroke-width="27"/><path d="M250 344 Q296 350 316 312" fill="none" stroke="#b97a50" stroke-width="17"/>
+          <path d="M306 330 L345 262" stroke-width="13"/><path d="M306 330 L345 262" stroke="#ffd257" stroke-width="5"/>
+          <path d="M337 262 Q340 244 357 238 Q360 256 349 269Z" fill="#a98be0" stroke-width="4"/>
+          <circle cx="319" cy="302" r="15" fill="#b97a50"/>
+        </g>
+        <path d="M166 318 Q130 312 126 340 Q144 354 162 342Z" fill="#ffe9a8"/><path d="M226 318 Q262 312 266 340 Q248 354 230 342Z" fill="#ffe9a8"/>
+        <path d="M66 402 C58 372 98 360 126 372 C150 384 144 414 118 420 C104 423 108 410 98 412 C86 416 70 416 66 402Z" fill="#e8b07a"/>
+        <g stroke-width="2.5"><circle cx="84" cy="390" r="7" fill="#e0244e"/><circle cx="104" cy="381" r="7" fill="#ffe27a"/><circle cx="125" cy="388" r="7" fill="#5fcdaa"/><circle cx="124" cy="406" r="7" fill="#a98be0"/></g>
+        <circle cx="101" cy="399" r="9" fill="#b97a50" stroke-width="4"/>
+
+        <path d="M104 226 C104 146 288 146 288 226 C288 286 246 310 196 310 C146 310 104 286 104 226Z" fill="#b97a50"/>
+        <path d="M100 240 C90 122 302 122 292 240 C286 212 268 192 242 180 C214 200 164 206 136 192 C118 204 106 218 100 240Z" fill="#3a2020"/>
+        <path d="M134 156 Q160 136 194 136" fill="none" stroke="#6b4038" stroke-width="6"/>
+        <path d="M140 213 Q153 205 166 211 M226 211 Q239 205 252 213" fill="none" stroke-width="4"/>
+        <g stroke="none">
+          <ellipse cx="154" cy="243" rx="15" ry="19" fill="#34171b"/><ellipse cx="238" cy="243" rx="15" ry="19" fill="#34171b"/>
+          <ellipse cx="154" cy="253" rx="9" ry="7" fill="#8a4b2c"/><ellipse cx="238" cy="253" rx="9" ry="7" fill="#8a4b2c"/>
+          <circle cx="160" cy="235" r="6" fill="#fff"/><circle cx="244" cy="235" r="6" fill="#fff"/>
+          <circle cx="149" cy="250" r="2.5" fill="#fff"/><circle cx="233" cy="250" r="2.5" fill="#fff"/>
+          <ellipse cx="127" cy="269" rx="15" ry="9" fill="#ee6a62" opacity=".6"/><ellipse cx="265" cy="269" rx="15" ry="9" fill="#ee6a62" opacity=".6"/>
+        </g>
+        <path d="M140 235 L131 229 M252 235 L261 229" stroke-width="4"/>
+        <path d="M191 258 Q196 262 201 258" fill="none" stroke="#7d4529" stroke-width="4"/>
+        <path d="M178 272 Q196 279 214 272 Q212 295 196 295 Q180 295 178 272Z" fill="#8e1f35" stroke-width="4"/>
+        <path d="M187 289 Q196 281 205 289 Q196 296 187 289Z" fill="#ff8fa3" stroke="none"/>
+
+        <g id="flower" transform="translate(272 168)" fill="#ffb3c9" stroke-width="3"></g>
+      </g>
+
+      <use href="#ht" class="fl" x="52" y="176" fill="var(--red)"/>
+      <use href="#ht" class="fl" x="562" y="330" fill="#ff8fb0" style="--d:-1.1s"/>
+      <use href="#sp" class="fl" x="96" y="84" fill="var(--yel)" style="--d:-.6s"/>
+      <use href="#sp" class="fl" x="38" y="318" fill="var(--yel)" style="--d:-2s"/>
+      <use href="#sp" class="fl" x="582" y="220" fill="var(--yel)" style="--d:-1.5s"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band soft" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Your birthday coupons</h2>
+    <p>Good today and any day after. Tap one when you want to use it.</p>
+    <ul class="places" id="coupons">
+      <li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54C2 32 10 8 32 22 54 8 62 32 32 54Z" fill="#e0244e"/><path d="M18 27q2-6 8-5" stroke="#fff" fill="none"/></svg>
+        <div><b>One giant hug</b><span>No time limit. You let go first.</span></div></li>
+      <li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 48 L50 48 L50 30 L14 20Z" fill="#a98be0"/><path d="M14 20 L50 30 L50 23 Q34 10 14 20Z" fill="#fffaf2"/><path d="M10 40H50" stroke="#fffaf2" fill="none"/><circle cx="33" cy="14" r="5" fill="#e0244e"/></svg>
+        <div><b>The biggest slice</b><span>Corner, middle, extra frosting. Your pick.</span></div></li>
+      <li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 32Q14 17 24 24 31 10 38 23 50 16 51 32Z" fill="#ffe27a"/><path d="M22 31q3-8 9 0M34 31q4-9 9 0" fill="none"/><path d="M7 32H57Q55 54 40 56H24Q9 54 7 32Z" fill="#e0244e"/><path d="M42 24 L58 6M47 26 L62 11" fill="none"/></svg>
+        <div><b>Your favorite dinner</b><span>Cooked or delivered. You choose.</span></div></li>
+      <li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="34" rx="6" fill="#9fe3cc"/><path d="M27 21 L41 29 L27 37Z" fill="#fff"/><path d="M22 55H42M32 46V55" fill="none"/></svg>
+        <div><b>You pick the movie</b><span>Zero complaints from the audience.</span></div></li>
+      <li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M38 8A25 25 0 1 0 57 42 21 21 0 0 1 38 8Z" fill="#ffe27a"/><path d="M44 18H54L44 30H54" fill="none"/></svg>
+        <div><b>A guilt-free nap</b><span>Blanket included. Nobody will wake you.</span></div></li>
+      <li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="28" width="46" height="29" rx="4" fill="#ffb3c9"/><rect x="5" y="18" width="54" height="12" rx="4" fill="#e0244e"/><path d="M32 18V57" stroke="#ffe27a" stroke-width="7"/><path d="M32 18Q12 14 20 6 28 2 32 18 36 2 44 6 52 14 32 18Z" fill="#ffe27a"/></svg>
+        <div><b>One wild card</b><span>Anything you like. You make the rules.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band qz" id="quiz">
+  <div class="wrap">
+    <div>
+      <h2>Birthday yes or birthday no?</h2>
+      <p>Six serious legal questions about what you're allowed to do today.</p>
+    </div>
+    <div class="card">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p id="prog">Question 1 of 6</p>
+      <p id="q">Cake for breakfast.</p>
+      <div class="ans" id="ans">
+        <button id="a-yes" type="button" class="red" aria-pressed="false">Birthday yes</button>
+        <button id="a-no" type="button" aria-pressed="false">Birthday no</button>
+      </div>
+      <div id="fb" aria-live="polite"></div>
+      <button id="nextq" type="button" hidden>Next</button>
+    </div>
+  </div>
+</section>
+
+<section class="band deep">
+  <div class="wrap letter">
+    <!-- Make this part yours: add a memory, a joke, your name. -->
+    <h2>Dear Honey Bun,</h2>
+    <p>Happy birthday! You make ordinary days feel warm and sweet, and the world is a lot more fun with you in it.</p>
+    <p>I hope this year brings you good food, big laughs, plenty of rest, and every single thing you wished for on those candles.</p>
+    <p class="sig">Love you lots!</p>
+  </div>
+</section>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  $('flower').innerHTML = [0, 60, 120, 180, 240, 300].map(a => `<ellipse cy="-14" rx="8" ry="13" transform="rotate(${a})"/>`).join('') + '<circle r="6" fill="#ffe27a"/>';
+
+  // candles and confetti
+  const colors = ['#e0244e', '#ffe27a', '#9fe3cc', '#a98be0', '#ff8fb0'];
+  const party = (n = 70) => {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const R = Math.random;
+    for (let k = 0; k < n; k++) {
+      const b = document.createElement('div');
+      b.className = 'bit';
+      b.setAttribute('aria-hidden', 'true');
+      b.style.cssText = `left:${R() * 100}%;--s:${14 + R() * 16}px;--t:${2.4 + R() * 2}s;--w:${R() * .9}s;--x:${R() * 160 - 80}px;--r:${R() * 720 - 360}deg`;
+      b.innerHTML = `<svg viewBox="-14 -14 28 28" width="100%" height="100%"><use href="#${k % 3 ? 'ht' : 'sp'}" fill="${colors[k % 5]}"/></svg>`;
+      b.addEventListener('animationend', () => b.remove());
+      document.body.append(b);
+    }
+  };
+  $('blow').addEventListener('click', () => {
+    const out = $('scene').classList.toggle('out');
+    $('say').textContent = out ? 'Yay! Wish made!' : 'Make a wish!';
+    $('blow').textContent = out ? 'Light them again' : 'Blow out the candles';
+    if (out) party();
+  });
+
+  // coupons, remembered in this browser
+  let used = {};
+  try { used = JSON.parse(localStorage.getItem('honeybun-coupons')) || {}; } catch {}
+  [...$('coupons').children].forEach((li, k) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'coupon-' + k;
+    const name = li.querySelector('b').textContent;
+    const draw = () => {
+      li.classList.toggle('used', !!used[k]);
+      b.textContent = used[k] ? 'Used!' : 'Use it';
+      b.setAttribute('aria-label', `${b.textContent} ${name}`);
+      b.setAttribute('aria-pressed', String(!!used[k]));
+    };
+    b.addEventListener('click', () => {
+      used[k] = !used[k];
+      if (used[k]) party(18);
+      try { localStorage.setItem('honeybun-coupons', JSON.stringify(used)); } catch {}
+      draw();
+    });
+    li.append(b);
+    draw();
+  });
+
+  // quiz
+  const Q = [
+    { q: 'Cake for breakfast.', ok: true, why: 'It has eggs and milk in it. That is breakfast.' },
+    { q: 'Washing the dishes.', ok: false, why: 'Step away from the sink. Someone else has it covered.' },
+    { q: 'Singing karaoke as loudly as you want.', ok: true, why: 'The microphone is yours tonight. Encores are encouraged.' },
+    { q: 'Sharing the last cookie.', ok: false, why: 'The last one belongs to the birthday girl. That is the law.' },
+    { q: 'Staying in pajamas until dinner.', ok: true, why: 'Pajamas are formal wear on your birthday.' },
+    { q: 'Worrying about tomorrow.', ok: false, why: 'Tomorrow can wait its turn. Have more cake.' }
+  ];
+  let i = 0, score = 0;
+  const marks = [];
+  const drawDots = () => {
+    $('dots').innerHTML = Q.map((_, k) => `<i class="${marks[k] || (k === i ? 'now' : '')}"></i>`).join('');
+  };
+  const show = () => {
+    const done = i >= Q.length;
+    $('ans').hidden = done;
+    drawDots();
+    if (done) {
+      $('prog').textContent = 'All done';
+      $('q').textContent = `You got ${score} of ${Q.length}.`;
+      $('fb').innerHTML = score === Q.length
+        ? '<p class="yes"><b>Perfect!</b> You are officially a birthday expert.</p>'
+        : "<p>It's your birthday, so we're rounding that up to a perfect score.</p>";
+      $('nextq').textContent = 'Play again';
+      $('nextq').hidden = false;
+      party();
+      return;
+    }
+    $('prog').textContent = `Question ${i + 1} of ${Q.length}`;
+    $('q').textContent = Q[i].q;
+    $('fb').innerHTML = '';
+    $('nextq').hidden = true;
+    for (const b of [$('a-yes'), $('a-no')]) { b.disabled = false; b.setAttribute('aria-pressed', 'false'); }
+  };
+  const answer = (yes, btn) => {
+    const it = Q[i], right = yes === it.ok;
+    if (right) score++;
+    marks[i] = right ? 'ok' : 'no';
+    btn.setAttribute('aria-pressed', 'true');
+    $('a-yes').disabled = $('a-no').disabled = true;
+    $('fb').innerHTML = `<p><b class="${right ? 'yes' : 'nope'}">${right ? 'Correct!' : 'Nice try!'}</b> ${it.why}</p>`;
+    $('nextq').textContent = i < Q.length - 1 ? 'Next' : 'See my score';
+    $('nextq').hidden = false;
+    drawDots();
+    $('nextq').focus();
+  };
+  $('a-yes').addEventListener('click', e => answer(true, e.currentTarget));
+  $('a-no').addEventListener('click', e => answer(false, e.currentTarget));
+  $('nextq').addEventListener('click', () => {
+    if (i >= Q.length) { i = 0; score = 0; marks.length = 0; } else { i++; }
+    show();
+  });
+  show();
+}
+</script>
+</body>
+</html>
