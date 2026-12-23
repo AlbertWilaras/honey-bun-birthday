@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy Birthday Honey Bun!</title>
-<meta name="claude:search" content="An illustrated birthday card website for Honey Bun. A cute chibi artist with brown skin and a big hair bun paints a birthday cake at her easel. Blow out the painted candles for confetti, swipe through three trivia cards on vocal stims, sharks and sea animal sizes, and play a silly six-question quiz. Pink, playful and hand-drawn in style.">
+<meta name="claude:search" content="An illustrated birthday card website for Honey Bun. A cute chibi artist with brown skin and a sporty ponytail paints a birthday cake at her easel. Blow out the painted candles for confetti, and swipe through three trivia cards: a fill-in-the-blank vocal stims game, sharks, and sea animal sizes. Pink, playful and hand-drawn in style.">
 <meta property="og:title" content="Happy Birthday Honey Bun!">
 <meta property="og:description" content="There's cake. Come blow out your candles.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Cpath d='M0 13C-20-2-13-20 0-9 13-20 20-2 0 13Z' fill='%23e0244e'/%3E%3C/svg%3E">
@@ -33,7 +33,7 @@ a{color:inherit;text-underline-offset:3px}
 
 /* hero */
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,48px);align-items:center}
-.lede{font-size:clamp(17px,1.7vw,20px)}
+.lede{font-size:clamp(20px,2.2vw,26px)}
 .note{font-size:15px;color:var(--sub)}
 .hero svg{display:block;width:100%;height:auto;max-height:min(72vh,560px)}
 .btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:700 17px/1 "Zen Maru Gothic",system-ui,sans-serif;text-decoration:none;cursor:pointer}
@@ -42,28 +42,19 @@ button:disabled{cursor:default;opacity:.55}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:420px}}
 
-/* quiz */
-.qz .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
-@media(max-width:760px){.qz .wrap{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border-radius:32px;padding:clamp(22px,3vw,36px)}
+/* bunting */
+.flags{display:block;width:100%;height:58px}
+.hero{padding-top:clamp(12px,2vw,28px)}
+
+/* rounds */
 .dots{display:flex;gap:8px;margin-bottom:14px}
 .dots i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);opacity:.45}
 .dots i.now{opacity:1}
 .dots i.ok{background:var(--mint);border-color:var(--mint);opacity:1}
 .dots i.no{background:var(--red);border-color:var(--red);opacity:1}
-#prog{font-size:15px;color:var(--sub);margin-bottom:6px}
-#q{font-size:clamp(19px,2vw,22px);line-height:1.45;font-weight:700;min-height:3em}
-.ans{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
-.ans button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
-#fb{min-height:1.6em}
-#fb p{margin:0 0 14px}
-#fb .yes{color:light-dark(#137a5a,#9fe3cc)}
-#fb .nope{color:var(--red)}
-
-/* birthday */
-.flags{display:block;width:100%;height:58px}
-.hero{padding-top:clamp(12px,2vw,28px)}
-
+.count{font-size:15px;color:var(--sub);margin-bottom:6px}
+.blank{display:inline-block;min-width:3.6em;border-bottom:4px solid var(--red);text-align:center;line-height:1.15}
+.blank.full{min-width:0;color:var(--red)}
 .soft{background:var(--soft)}
 #scene{overflow:visible}
 
@@ -85,6 +76,7 @@ button:disabled{cursor:default;opacity:.55}
 .opts button.hit{background:var(--mint);border-color:var(--mint);color:var(--plum);opacity:1}
 .opts button.miss{border-color:var(--red);color:var(--red);opacity:1}
 .why p{margin:0 0 .8em}
+#v-why{min-height:2.4em}
 .bars{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.3}
 .bars div{display:flex;justify-content:space-between;gap:12px}
 .bars i{display:block;height:12px;border-radius:6px;background:#a98be0;margin-top:3px}
@@ -100,14 +92,16 @@ button:disabled{cursor:default;opacity:.55}
 .out .flame{display:none}
 .smoke{display:none}.out .smoke{display:inline}
 .bounce{transform-origin:50% 100%;animation:bob 2.4s ease-in-out infinite}
+.tail{transform-origin:153px 146px;animation:sway 2.4s ease-in-out infinite}
 .wave{transform-origin:252px 340px;animation:wv 1.4s ease-in-out infinite}
 .bit{position:fixed;top:-30px;z-index:9;width:var(--s);height:var(--s);pointer-events:none;animation:drop var(--t) linear var(--w) both}
 @keyframes fl{50%{transform:translateY(-10px) scale(1.08)}}
 @keyframes flick{50%{transform:scale(.86,1.12)}}
 @keyframes bob{50%{transform:scale(1.015,.98)}}
+@keyframes sway{50%{transform:rotate(5deg)}}
 @keyframes wv{50%{transform:rotate(-5deg)}}
 @keyframes drop{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
-@media(prefers-reduced-motion:reduce){.fl,.flame,.bounce,.wave{animation:none}.bit{display:none}}
+@media(prefers-reduced-motion:reduce){.fl,.flame,.bounce,.tail,.wave{animation:none}.bit{display:none}}
 </style>
 </head>
 <body>
@@ -124,11 +118,11 @@ button:disabled{cursor:default;opacity:.55}
   <div class="wrap">
     <div>
       <h1>Happy Birthday <span style="white-space:nowrap">Honey Bun!</span></h1>
-      <p class="lede">Today is all about you. Your cake is fresh off the easel, and you have one very important job: <b>close your eyes, make a wish, and blow.</b></p>
+      <p class="lede"><b>Just today is all about you!</b></p>
       <button class="red" id="blow" type="button">Blow out the candles</button>
     </div>
 
-    <svg id="scene" viewBox="0 0 600 480" role="img" aria-label="A cute chibi artist with brown skin and dark hair in a big bun, holding a palette and paintbrush, painting a purple birthday cake with three candles on an easel.">
+    <svg id="scene" viewBox="0 0 600 480" role="img" aria-label="A cute chibi artist with brown skin and dark hair in a high sporty ponytail, holding a palette and paintbrush, painting a purple birthday cake with three candles on an easel.">
       <defs>
         <path id="ht" d="M0 9 C-13 -1 -9 -14 0 -6 C9 -14 13 -1 0 9Z"/>
         <path id="sp" d="M0 -12 Q1.6 -1.6 12 0 Q1.6 1.6 0 12 Q-1.6 1.6 -12 0 Q-1.6 -1.6 0 -12Z"/>
@@ -172,12 +166,13 @@ button:disabled{cursor:default;opacity:.55}
 
       <!-- the birthday girl -->
       <g id="girl" class="bounce" stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M142 62 L250 104" stroke-width="12"/><path d="M142 62 L250 104" stroke="#9fe3cc" stroke-width="5"/>
-        <path d="M144 70 Q124 66 118 50 Q136 46 150 57Z" fill="#a98be0" stroke-width="4"/>
-        <circle cx="196" cy="86" r="43" fill="#3a2020"/>
-        <path d="M172 82 Q180 58 204 60 M184 98 Q206 100 216 80" fill="none" stroke="#6b4038" stroke-width="5"/>
-        <path d="M88 222 C78 92 314 92 304 222 C306 270 322 312 306 346 C284 366 108 366 86 346 C70 312 86 270 88 222Z" fill="#3a2020"/>
-        <path d="M160 126 Q196 142 232 126 L228 112 Q196 124 164 112Z" fill="var(--red)" stroke-width="4"/>
+        <g class="tail">
+          <path d="M174 144 C166 62 88 40 52 98 C26 142 56 196 24 262 C66 258 98 224 100 186 C102 166 114 158 134 162Z" fill="#3a2020"/>
+          <path d="M146 116 Q104 74 74 116 Q60 142 70 178 M128 134 Q96 118 88 152 Q86 188 66 218" fill="none" stroke="#6b4038"/>
+        </g>
+        <path d="M98 240 C84 104 308 104 294 240 C280 270 112 270 98 240Z" fill="#3a2020"/>
+        <ellipse cx="153" cy="146" rx="27" ry="11" transform="rotate(-32 153 146)" fill="var(--red)" stroke-width="4"/>
+        <ellipse cx="102" cy="248" rx="13" ry="17" fill="#b97a50"/><ellipse cx="290" cy="248" rx="13" ry="17" fill="#b97a50"/>
 
         <path d="M168 412 V442 H186 V412 M206 412 V442 H224 V412" fill="#b97a50"/>
         <ellipse cx="172" cy="448" rx="21" ry="11" fill="var(--red)"/><ellipse cx="220" cy="448" rx="21" ry="11" fill="var(--red)"/>
@@ -202,7 +197,7 @@ button:disabled{cursor:default;opacity:.55}
 
         <path d="M104 226 C104 146 288 146 288 226 C288 286 246 310 196 310 C146 310 104 286 104 226Z" fill="#b97a50"/>
         <path d="M100 240 C90 122 302 122 292 240 C286 212 268 192 242 180 C214 200 164 206 136 192 C118 204 106 218 100 240Z" fill="#3a2020"/>
-        <path d="M134 156 Q160 136 194 136" fill="none" stroke="#6b4038" stroke-width="6"/>
+        <path d="M196 152 Q226 152 248 168" fill="none" stroke="#6b4038" stroke-width="6"/>
         <path d="M140 213 Q153 205 166 211 M226 211 Q239 205 252 213" fill="none" stroke-width="4"/>
         <g stroke="none">
           <ellipse cx="154" cy="243" rx="15" ry="19" fill="#34171b"/><ellipse cx="238" cy="243" rx="15" ry="19" fill="#34171b"/>
@@ -216,12 +211,12 @@ button:disabled{cursor:default;opacity:.55}
         <path d="M178 272 Q196 279 214 272 Q212 295 196 295 Q180 295 178 272Z" fill="#8e1f35" stroke-width="4"/>
         <path d="M187 289 Q196 281 205 289 Q196 296 187 289Z" fill="#ff8fa3" stroke="none"/>
 
-        <g id="flower" transform="translate(272 168)" fill="#ffb3c9" stroke-width="3"></g>
+
       </g>
 
-      <use href="#ht" class="fl" x="52" y="176" fill="var(--red)"/>
+      <use href="#ht" class="fl" x="18" y="66" fill="var(--red)"/>
       <use href="#ht" class="fl" x="562" y="330" fill="#ff8fb0" style="--d:-1.1s"/>
-      <use href="#sp" class="fl" x="96" y="84" fill="var(--yel)" style="--d:-.6s"/>
+      <use href="#sp" class="fl" x="214" y="72" fill="var(--yel)" style="--d:-.6s"/>
       <use href="#sp" class="fl" x="38" y="318" fill="var(--yel)" style="--d:-2s"/>
       <use href="#sp" class="fl" x="582" y="220" fill="var(--yel)" style="--d:-1.5s"/>
     </svg>
@@ -238,9 +233,9 @@ button:disabled{cursor:default;opacity:.55}
     </div>
     <div class="slides" id="slides" tabindex="0" role="group" aria-label="Trivia cards">
       <article style="--pb:#ffe27a">
-        <svg class="pic" viewBox="40 30 330 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Honey Bun humming, with music notes around her">
+        <svg class="pic" viewBox="8 30 366 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Honey Bun singing out, with music notes around her">
           <use href="#girl"/>
-          <g fill="#e0244e" stroke="#4a1830" stroke-width="3" stroke-linejoin="round"><path class="fl" d="M330 92V56L354 50V84A9 8 0 1 1 347 77V63L337 66V92A9 8 0 1 1 330 85Z"/><path class="fl" style="--d:-1.4s" d="M66 128V88H73Q76 100 86 104 80 108 73 104V128A9 8 0 1 1 66 121Z"/></g>
+          <g fill="#e0244e" stroke="#4a1830" stroke-width="3" stroke-linejoin="round"><path class="fl" d="M330 92V56L354 50V84A9 8 0 1 1 347 77V63L337 66V92A9 8 0 1 1 330 85Z"/><path class="fl" style="--d:-1.4s" d="M236 106V66H243Q246 78 256 82 250 86 243 82V106A9 8 0 1 1 236 99Z"/></g>
           <path d="M322 176q10 -12 20 0t20 0M328 204q8 -10 16 0t16 0" fill="none" stroke="#4a1830" stroke-width="5" stroke-linecap="round"/>
         </svg>
         <div class="txt" data-k="0"></div>
@@ -289,30 +284,10 @@ button:disabled{cursor:default;opacity:.55}
   </div>
 </section>
 
-<section class="band qz" id="quiz">
-  <div class="wrap">
-    <div>
-      <h2>Birthday yes or birthday no?</h2>
-      <p>Six serious legal questions about what you're allowed to do today.</p>
-    </div>
-    <div class="card">
-      <div class="dots" id="dots" aria-hidden="true"></div>
-      <p id="prog">Question 1 of 6</p>
-      <p id="q">Cake for breakfast.</p>
-      <div class="ans" id="ans">
-        <button id="a-yes" type="button" class="red" aria-pressed="false">Birthday yes</button>
-        <button id="a-no" type="button" aria-pressed="false">Birthday no</button>
-      </div>
-      <div id="fb" aria-live="polite"></div>
-      <button id="nextq" type="button" hidden>Next</button>
-    </div>
-  </div>
-</section>
-
 <script>
 {
   const $ = id => document.getElementById(id);
-  $('flower').innerHTML = [0, 60, 120, 180, 240, 300].map(a => `<ellipse cy="-14" rx="8" ry="13" transform="rotate(${a})"/>`).join('') + '<circle r="6" fill="#ffe27a"/>';
+
 
   // candles and confetti
   const colors = ['#e0244e', '#ffe27a', '#9fe3cc', '#a98be0', '#ff8fb0'];
@@ -338,9 +313,7 @@ button:disabled{cursor:default;opacity:.55}
 
   // trivia: a = index of the right answer
   const T = [
-    { q: 'Humming, squeaking, repeating a word that just sounds good. What are vocal stims good for?',
-      o: ['Warming up to sing', 'Feeling good and handling big feelings', 'Nothing, they are random'], a: 1,
-      why: "Stimming can soothe you, help you focus, or let happiness out. Autistic adults in studies describe it as a helpful way to manage feelings, and plenty of other people hum and sing to themselves too. So keep making your little sounds, Honey Bun." },
+    null, // vocal stims card, drawn below
     { q: 'Which has been on Earth the longest?',
       o: ['Trees', 'Dinosaurs', 'Sharks'], a: 2,
       why: 'Shark-like scales turn up in rocks about 450 million years old. The first trees came along roughly 390 million years ago, and dinosaurs only about 240 million years ago.' },
@@ -351,6 +324,7 @@ button:disabled{cursor:default;opacity:.55}
   ];
   document.querySelectorAll('.txt').forEach(box => {
     const k = +box.dataset.k, t = T[k];
+    if (!t) return;
     box.innerHTML = `<h3>${t.q}</h3><div class="opts">${t.o.map((o, n) => `<button type="button" id="t${k}-${n}">${o}</button>`).join('')}</div><div class="why" aria-live="polite"></div>`;
     const bs = [...box.querySelectorAll('button')];
     bs.forEach((b, n) => b.addEventListener('click', () => {
@@ -363,6 +337,46 @@ button:disabled{cursor:default;opacity:.55}
       if (right) party(24);
     }));
   });
+
+  // vocal stims: fill in the blank. _ marks the blank, a = index of the right answer
+  const V = [
+    { s: 'I really miss my _', o: ['waffles', 'wigga', 'wallet'], a: 1 },
+    { s: 'White people _ night', o: ['taco', 'karaoke', 'trivia'], a: 0 },
+    { s: 'Shawty a little _, she my little boo thing', o: ['smarty', 'party', 'farty'], a: 2 },
+    { s: '_!', o: ['Skinty', 'Squinty', 'Minty'], a: 0 },
+    { s: '_', o: ['Sleigh', 'Slay', 'Soufflé'], a: 1 }
+  ];
+  const vbox = document.querySelector('.txt[data-k="0"]');
+  let vi = 0, vs = 0, vm = [];
+  const vdots = () => `<div class="dots" aria-hidden="true">${V.map((_, n) => `<i class="${vm[n] || (n === vi ? 'now' : '')}"></i>`).join('')}</div>`;
+  const vdraw = () => {
+    if (vi >= V.length) {
+      vbox.innerHTML = `${vdots()}<h3>You got ${vs} of ${V.length}.</h3><p>${vs === V.length ? 'Slay! Certified Honey Bun expert.' : 'Skinty! Say them all out loud and try again.'}</p><button type="button" class="red" id="v-next">Play again</button>`;
+      $('v-next').addEventListener('click', () => { vi = vs = 0; vm = []; vdraw(); });
+      if (vs === V.length) party();
+      return;
+    }
+    const v = V[vi];
+    vbox.innerHTML = `${vdots()}<p class="count">Fill in the blank, ${vi + 1} of ${V.length}</p><h3>“${v.s.replace('_', '<span class="blank" id="v-blank" aria-label="blank">&nbsp;</span>')}”</h3><div class="opts">${v.o.map((o, n) => `<button type="button" id="v-${n}">${o}</button>`).join('')}</div><div class="why" id="v-why" aria-live="polite"></div><button type="button" class="red" id="v-next" disabled>${vi < V.length - 1 ? 'Next' : 'See my score'}</button>`;
+    const bs = [...vbox.querySelectorAll('.opts button')];
+    bs.forEach((b, n) => b.addEventListener('click', () => {
+      const right = n === v.a;
+      if (right) { vs++; party(24); } else b.classList.add('miss');
+      vm[vi] = right ? 'ok' : 'no';
+      bs.forEach(x => { x.disabled = true; });
+      bs[v.a].classList.add('hit');
+      const blank = $('v-blank');
+      blank.textContent = v.o[v.a];
+      blank.classList.add('full');
+      blank.removeAttribute('aria-label');
+      $('v-why').innerHTML = `<p><b>${right ? 'Yes!' : `Nope, it's “${v.o[v.a]}”.`}</b></p>`;
+      vbox.querySelector('.dots').outerHTML = vdots();
+      $('v-next').disabled = false;
+      $('v-next').focus({ preventScroll: true });
+    }));
+    $('v-next').addEventListener('click', () => { vi++; vdraw(); });
+  };
+  vdraw();
 
   // swipe, tabs, arrows
   const slides = $('slides'), tabs = [...$('tabs').children];
@@ -399,60 +413,6 @@ button:disabled{cursor:default;opacity:.55}
   });
   mark(0);
 
-  // quiz
-  const Q = [
-    { q: 'Cake for breakfast.', ok: true, why: 'It has eggs and milk in it. That is breakfast.' },
-    { q: 'Washing the dishes.', ok: false, why: 'Step away from the sink. Someone else has it covered.' },
-    { q: 'Singing karaoke as loudly as you want.', ok: true, why: 'The microphone is yours tonight. Encores are encouraged.' },
-    { q: 'Sharing the last cookie.', ok: false, why: 'The last one belongs to the birthday girl. That is the law.' },
-    { q: 'Staying in pajamas until dinner.', ok: true, why: 'Pajamas are formal wear on your birthday.' },
-    { q: 'Worrying about tomorrow.', ok: false, why: 'Tomorrow can wait its turn. Have more cake.' }
-  ];
-  let i = 0, score = 0;
-  const marks = [];
-  const drawDots = () => {
-    $('dots').innerHTML = Q.map((_, k) => `<i class="${marks[k] || (k === i ? 'now' : '')}"></i>`).join('');
-  };
-  const show = () => {
-    const done = i >= Q.length;
-    $('ans').hidden = done;
-    drawDots();
-    if (done) {
-      $('prog').textContent = 'All done';
-      $('q').textContent = `You got ${score} of ${Q.length}.`;
-      $('fb').innerHTML = score === Q.length
-        ? '<p class="yes"><b>Perfect!</b> You are officially a birthday expert.</p>'
-        : "<p>It's your birthday, so we're rounding that up to a perfect score.</p>";
-      $('nextq').textContent = 'Play again';
-      $('nextq').hidden = false;
-      party();
-      return;
-    }
-    $('prog').textContent = `Question ${i + 1} of ${Q.length}`;
-    $('q').textContent = Q[i].q;
-    $('fb').innerHTML = '';
-    $('nextq').hidden = true;
-    for (const b of [$('a-yes'), $('a-no')]) { b.disabled = false; b.setAttribute('aria-pressed', 'false'); }
-  };
-  const answer = (yes, btn) => {
-    const it = Q[i], right = yes === it.ok;
-    if (right) score++;
-    marks[i] = right ? 'ok' : 'no';
-    btn.setAttribute('aria-pressed', 'true');
-    $('a-yes').disabled = $('a-no').disabled = true;
-    $('fb').innerHTML = `<p><b class="${right ? 'yes' : 'nope'}">${right ? 'Correct!' : 'Nice try!'}</b> ${it.why}</p>`;
-    $('nextq').textContent = i < Q.length - 1 ? 'Next' : 'See my score';
-    $('nextq').hidden = false;
-    drawDots();
-    $('nextq').focus();
-  };
-  $('a-yes').addEventListener('click', e => answer(true, e.currentTarget));
-  $('a-no').addEventListener('click', e => answer(false, e.currentTarget));
-  $('nextq').addEventListener('click', () => {
-    if (i >= Q.length) { i = 0; score = 0; marks.length = 0; } else { i++; }
-    show();
-  });
-  show();
 }
 </script>
 </body>
