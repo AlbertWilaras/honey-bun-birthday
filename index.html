@@ -6,12 +6,12 @@
     <title>Happy Birthday Honey Bun!</title>
     <meta
       name="claude:search"
-      content="An illustrated birthday card website for Honey Bun. A cute chibi artist with brown skin and a sporty ponytail paints a birthday cake at her easel. Blow out the painted candles for confetti, and swipe through three trivia cards: a fill-in-the-blank vocal stims game, sharks, and cybersecurity basics. Pink, playful and hand-drawn in style."
+      content="An illustrated birthday card website for Honey Bun. A cute chibi artist with brown skin and a sporty ponytail paints a birthday cake at her easel. Swipe through three trivia cards: a fill-in-the-blank vocal stims game, sharks, and cybersecurity basics. Pink, playful and hand-drawn in style."
     />
     <meta property="og:title" content="Happy Birthday Honey Bun!" />
     <meta
       property="og:description"
-      content="There's cake. Come blow out your candles."
+      content="There's cake, and trivia made just for you."
     />
     <link
       rel="icon"
@@ -316,23 +316,6 @@
         min-height: 2.4em;
         margin-bottom: 14px;
       }
-      .nav {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 20px;
-        margin-top: 16px;
-      }
-      .nav button {
-        width: 52px;
-        height: 52px;
-        min-height: 52px;
-        padding: 0;
-      }
-      .nav svg {
-        width: 24px;
-        height: 24px;
-      }
       @media (max-width: 760px) {
         .slides article {
           grid-template-columns: minmax(0, 1fr);
@@ -357,15 +340,6 @@
         transform-origin: 50% 100%;
         animation: flick 0.7s ease-in-out infinite;
         animation-delay: var(--d, 0s);
-      }
-      .out .flame {
-        display: none;
-      }
-      .smoke {
-        display: none;
-      }
-      .out .smoke {
-        display: inline;
       }
       .bounce {
         transform-origin: 50% 100%;
@@ -452,9 +426,6 @@
           <h1>
             Happy Birthday <span style="white-space: nowrap">Honey Bun!</span>
           </h1>
-          <button class="red" id="blow" type="button">
-            Blow out the candles
-          </button>
         </div>
 
         <svg
@@ -576,11 +547,6 @@
                   d="M478 203 C466 193 474 185 478 174 C482 185 490 193 478 203Z"
                 />
               </g>
-              <g class="smoke" fill="none" stroke="#b79aa8" stroke-width="4">
-                <path d="M414 200 q-7 -8 0 -15 q7 -7 0 -14" />
-                <path d="M446 194 q-7 -8 0 -15 q7 -7 0 -14" />
-                <path d="M478 200 q-7 -8 0 -15 q7 -7 0 -14" />
-              </g>
             </g>
             <g fill="var(--red)">
               <use href="#ht" x="401" y="370" />
@@ -588,26 +554,6 @@
               <use href="#ht" x="491" y="370" />
             </g>
           </g>
-
-          <!-- speech bubble -->
-          <path
-            d="M336 26 H550 Q576 26 576 52 V80 Q576 106 550 106 H366 L302 142 L334 106 Q310 104 310 80 V52 Q310 26 336 26Z"
-            fill="#fff"
-            stroke="#4a1830"
-            stroke-width="5"
-            stroke-linejoin="round"
-          />
-          <text
-            id="say"
-            x="443"
-            y="75"
-            text-anchor="middle"
-            font-family="'Mochiy Pop One',system-ui,sans-serif"
-            font-size="22"
-            fill="#4a1830"
-          >
-            Make a wish!
-          </text>
 
           <!-- the birthday girl -->
           <g
@@ -663,7 +609,7 @@
             />
             <path
               d="M160 316 H232 C240 350 262 388 272 414 Q196 436 120 414 C130 388 152 350 160 316Z"
-              fill="#ffd257"
+              fill="#ff7fa8"
             />
             <path
               d="M124 404 Q196 426 268 404"
@@ -711,11 +657,11 @@
             </g>
             <path
               d="M166 318 Q130 312 126 340 Q144 354 162 342Z"
-              fill="#ffe9a8"
+              fill="#ffb3c9"
             />
             <path
               d="M226 318 Q262 312 266 340 Q248 354 230 342Z"
-              fill="#ffe9a8"
+              fill="#ffb3c9"
             />
             <path
               d="M66 402 C58 372 98 360 126 372 C150 384 144 414 118 420 C104 423 108 410 98 412 C86 416 70 416 66 402Z"
@@ -1204,33 +1150,6 @@
             <div class="txt" data-k="2"></div>
           </article>
         </div>
-        <div class="nav">
-          <button type="button" id="prev" aria-label="Previous trivia">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M15 4L7 12l8 8"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-          <span id="pos">1 of 3</span>
-          <button type="button" id="next" aria-label="Next trivia">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M9 4l8 8-8 8"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -1238,7 +1157,7 @@
       {
         const $ = (id) => document.getElementById(id);
 
-        // candles and confetti
+        // confetti
         const colors = ["#e0244e", "#ffe27a", "#9fe3cc", "#a98be0", "#ff8fb0"];
         const party = (n = 70) => {
           if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
@@ -1253,14 +1172,6 @@
             document.body.append(b);
           }
         };
-        $("blow").addEventListener("click", () => {
-          const out = $("scene").classList.toggle("out");
-          $("say").textContent = out ? "Yay! Wish made!" : "Make a wish!";
-          $("blow").textContent = out
-            ? "Light them again"
-            : "Blow out the candles";
-          if (out) party();
-        });
 
         // Trivia decks, one per tab. a = index of the right answer.
         // Use s for a fill-in-the-blank line (_ marks the blank) or q for a question.
@@ -1501,7 +1412,7 @@
                 marks = [];
                 draw();
               });
-              if (all) party();
+              party();
               return;
             }
             const c = cards[at];
@@ -1514,10 +1425,8 @@
             bs.forEach((b, n) =>
               b.addEventListener("click", () => {
                 const right = n === c.a;
-                if (right) {
-                  score++;
-                  party(24);
-                } else b.classList.add("miss");
+                if (right) score++;
+                else b.classList.add("miss");
                 marks[at] = right ? "ok" : "no";
                 bs.forEach((x) => {
                   x.disabled = true;
@@ -1544,11 +1453,11 @@
           draw();
         });
 
-        // swipe, tabs, arrows
+        // swipe, tabs, arrow keys
         const slides = $("slides"),
           tabs = [...$("tabs").children];
         let at = 0,
-          goal = null; // goal: the card an arrow or tab is scrolling to
+          goal = null; // goal: the card a tab or arrow key is scrolling to
         const fit = () => {
           slides.style.height = slides.children[at].offsetHeight + "px";
         };
@@ -1557,9 +1466,6 @@
           tabs.forEach((b, n) =>
             b.setAttribute("aria-current", String(n === k)),
           );
-          $("pos").textContent = `${k + 1} of ${tabs.length}`;
-          $("prev").disabled = k === 0;
-          $("next").disabled = k === tabs.length - 1;
           fit();
         };
         const go = (k) => {
@@ -1596,8 +1502,6 @@
         const cardSize = new ResizeObserver(fit);
         [...slides.children].forEach((a) => cardSize.observe(a));
         tabs.forEach((b, k) => b.addEventListener("click", () => go(k)));
-        $("prev").addEventListener("click", () => go(at - 1));
-        $("next").addEventListener("click", () => go(at + 1));
         slides.addEventListener("keydown", (e) => {
           if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
             e.preventDefault();
