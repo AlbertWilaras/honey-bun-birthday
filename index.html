@@ -47,7 +47,7 @@ button:disabled{cursor:default;opacity:.55}
 .hero{padding-top:clamp(12px,2vw,28px)}
 
 /* rounds */
-.dots{display:flex;gap:8px;margin-bottom:14px}
+.dots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .dots i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);opacity:.45}
 .dots i.now{opacity:1}
 .dots i.ok{background:var(--mint);border-color:var(--mint);opacity:1}
@@ -356,8 +356,24 @@ button:disabled{cursor:default;opacity:.55}
         why: 'Shark-like scales turn up in rocks about 450 million years old. The first trees came along roughly 390 million years ago, and dinosaurs only about 240 million years ago.' },
       { q: "What is a shark's skeleton made of?", o: ['Bone', 'Cartilage', 'Shell'], a: 1,
         why: "It's the same bendy stuff that's in your nose and ears. Sharks don't have any true bones." },
-      { q: 'What does shark skin feel like if you rub it from tail to head?', o: ['Sandpaper', 'Jelly', 'Velvet'], a: 0,
-        why: 'The skin is covered in tiny tooth-shaped scales that point toward the tail. They help sharks slip through the water.' },
+      { q: 'What sort of skin do most sharks have?', o: ['Smooth, with flat scales', 'Slimy, with no scales', 'Rough, with tiny tooth-like scales', 'Leathery, with short hairs'], a: 2,
+        why: 'The scales are called dermal denticles, and they are built like teeth, enamel and all. They point toward the tail and help sharks slip through the water.' },
+      { q: 'What is the fastest shark in the world?', o: ['Longfin mako', 'Shortfin mako', 'Fastfin mako', 'Slowfin mako'], a: 1,
+        why: 'Top speed estimates vary, but many put its bursts at around 45 miles an hour. It can also leap about 20 feet out of the water.' },
+      { q: 'Where would you most likely meet a shortfin mako?', o: ['Sandy seabeds in shallow bays', 'Muddy bottoms in sheltered estuaries', 'Rocky seabeds in deep trenches', 'Open water in tropical and temperate oceans'], a: 3,
+        why: 'Makos are pelagic, which means they cruise the open water instead of living on the seabed. They do sometimes come closer to shore.' },
+      { q: 'What are baby sharks called?', o: ['Pups', 'Calves', 'Sharklings', 'Ermits'], a: 0,
+        why: 'Many sharks give birth to live pups. Others, like the Port Jackson shark, lay eggs instead.' },
+      { q: 'Which shark uses its oddly shaped head to pin stingrays to the sea floor?', o: ['Goblin shark', 'Horn shark', 'Great hammerhead', 'Bignose shark'], a: 2,
+        why: 'Stingrays are one of its favorite meals. That wide head is also thought to help it make sharp turns.' },
+      { q: 'How many times a year do hammerheads breed?', o: ['Once at most', 'Twice', 'Three times', 'At least ten times'], a: 0,
+        why: 'Great hammerheads usually even skip a year in between. The pups get no parental care and fend for themselves from birth.' },
+      { q: 'How does the salmon shark cope with icy water?', o: ['It grows a furry coat', 'It keeps its body warmer than the sea', 'It sleeps all winter'], a: 1,
+        why: 'Most fish are as cold as the water around them. The salmon shark holds on to its own body heat, so it can keep hunting in the cold.' },
+      { q: 'Where do salmon sharks live?', o: ['The North Pacific', 'The Caribbean', 'The Mediterranean'], a: 0,
+        why: 'They roam the cool North Pacific, both near the coast and far out at sea.' },
+      { q: 'Besides salmon, what is on the salmon shark menu?', o: ['Kelp and seagrass', 'Coral', 'Squid and herring'], a: 2,
+        why: 'It eats sablefish too. It is a top predator that can grow to about 10 feet long.' },
       { q: 'Which shark is thought to live the longest?', o: ['Great white', 'Hammerhead', 'Greenland shark'], a: 2,
         why: 'Scientists estimate that Greenland sharks can live at least 272 years. That is a lot of birthday cake.' },
       { q: 'What does the whale shark, the biggest fish in the sea, mostly eat?', o: ['Seals', 'Plankton', 'Other sharks'], a: 1,
