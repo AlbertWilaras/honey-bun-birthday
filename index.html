@@ -76,7 +76,7 @@ button:disabled{cursor:default;opacity:.55}
 .opts button.hit{background:var(--mint);border-color:var(--mint);color:var(--plum);opacity:1}
 .opts button.miss{border-color:var(--red);color:var(--red);opacity:1}
 .why p{margin:0 0 .8em}
-#v-why{min-height:2.4em}
+.why{min-height:2.4em;margin-bottom:14px}
 .bars{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.3}
 .bars div{display:flex;justify-content:space-between;gap:12px}
 .bars i{display:block;height:12px;border-radius:6px;background:#a98be0;margin-top:3px}
@@ -166,13 +166,13 @@ button:disabled{cursor:default;opacity:.55}
 
       <!-- the birthday girl -->
       <g id="girl" class="bounce" stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-        <g class="tail">
+        <g id="hair"><g class="tail">
           <path d="M174 144 C166 62 88 40 52 98 C26 142 56 196 24 262 C66 258 98 224 100 186 C102 166 114 158 134 162Z" fill="#3a2020"/>
           <path d="M146 116 Q104 74 74 116 Q60 142 70 178 M128 134 Q96 118 88 152 Q86 188 66 218" fill="none" stroke="#6b4038"/>
         </g>
         <path d="M98 240 C84 104 308 104 294 240 C280 270 112 270 98 240Z" fill="#3a2020"/>
         <ellipse cx="153" cy="146" rx="27" ry="11" transform="rotate(-32 153 146)" fill="var(--red)" stroke-width="4"/>
-        <ellipse cx="102" cy="248" rx="13" ry="17" fill="#b97a50"/><ellipse cx="290" cy="248" rx="13" ry="17" fill="#b97a50"/>
+        <ellipse cx="102" cy="248" rx="13" ry="17" fill="#b97a50"/><ellipse cx="290" cy="248" rx="13" ry="17" fill="#b97a50"/></g>
 
         <path d="M168 412 V442 H186 V412 M206 412 V442 H224 V412" fill="#b97a50"/>
         <ellipse cx="172" cy="448" rx="21" ry="11" fill="var(--red)"/><ellipse cx="220" cy="448" rx="21" ry="11" fill="var(--red)"/>
@@ -195,7 +195,7 @@ button:disabled{cursor:default;opacity:.55}
         <g stroke-width="2.5"><circle cx="84" cy="390" r="7" fill="#e0244e"/><circle cx="104" cy="381" r="7" fill="#ffe27a"/><circle cx="125" cy="388" r="7" fill="#5fcdaa"/><circle cx="124" cy="406" r="7" fill="#a98be0"/></g>
         <circle cx="101" cy="399" r="9" fill="#b97a50" stroke-width="4"/>
 
-        <path d="M104 226 C104 146 288 146 288 226 C288 286 246 310 196 310 C146 310 104 286 104 226Z" fill="#b97a50"/>
+        <g id="face"><path d="M104 226 C104 146 288 146 288 226 C288 286 246 310 196 310 C146 310 104 286 104 226Z" fill="#b97a50"/>
         <path d="M100 240 C90 122 302 122 292 240 C286 212 268 192 242 180 C214 200 164 206 136 192 C118 204 106 218 100 240Z" fill="#3a2020"/>
         <path d="M196 152 Q226 152 248 168" fill="none" stroke="#6b4038" stroke-width="6"/>
         <path d="M140 213 Q153 205 166 211 M226 211 Q239 205 252 213" fill="none" stroke-width="4"/>
@@ -209,7 +209,7 @@ button:disabled{cursor:default;opacity:.55}
         <path d="M140 235 L131 229 M252 235 L261 229" stroke-width="4"/>
         <path d="M191 258 Q196 262 201 258" fill="none" stroke="#7d4529" stroke-width="4"/>
         <path d="M178 272 Q196 279 214 272 Q212 295 196 295 Q180 295 178 272Z" fill="#8e1f35" stroke-width="4"/>
-        <path d="M187 289 Q196 281 205 289 Q196 296 187 289Z" fill="#ff8fa3" stroke="none"/>
+        <path d="M187 289 Q196 281 205 289 Q196 296 187 289Z" fill="#ff8fa3" stroke="none"/></g>
 
 
       </g>
@@ -241,9 +241,21 @@ button:disabled{cursor:default;opacity:.55}
         <div class="txt" data-k="0"></div>
       </article>
       <article style="--pb:#8fd3ee">
-        <svg class="pic" viewBox="0 0 330 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A smiling chibi shark">
+        <svg class="pic" viewBox="0 0 330 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Honey Bun as a mermaid with a teal tail, waving beside a smiling shark">
           <path d="M-660 232Q-580 214 -495 232T-330 232T-165 232T0 232T165 232T330 232T495 232T660 232T990 232V1200H-660Z" fill="#ffe2a6"/>
-          <g class="fl" style="--d:-1s" stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <g transform="translate(-4 -28) scale(.62)"><g class="bounce" stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+            <use href="#hair"/>
+            <path d="M160 462C132 432 96 432 72 448 92 458 100 468 104 478 100 492 108 504 122 510 132 492 146 478 160 462Z" fill="#ff8fb0"/>
+            <path d="M160 334Q118 350 112 384" fill="none" stroke-width="27"/><path d="M160 334Q118 350 112 384" fill="none" stroke="#b97a50" stroke-width="17"/><circle cx="111" cy="390" r="14" fill="#b97a50"/>
+            <path d="M232 334Q290 344 312 308" fill="none" stroke-width="27"/><path d="M232 334Q290 344 312 308" fill="none" stroke="#b97a50" stroke-width="17"/><circle cx="318" cy="299" r="15" fill="#b97a50"/>
+            <path d="M154 358Q196 374 238 358C254 398 246 432 218 452 200 466 176 470 150 468 166 446 162 400 154 358Z" fill="#5fcdaa"/>
+            <path d="M172 388q10 12 20 0 10 12 20 0 9 11 18 0M178 412q9 12 18 0 10 12 20 0M178 436q9 11 18 0 8 10 16 0" fill="none" stroke="#2f8f77" stroke-width="4"/>
+            <path d="M162 314H230Q236 340 240 360 218 374 196 364 174 374 152 360 156 340 162 314Z" fill="#a98be0"/>
+            <path d="M176 330q20 14 40 0" fill="none" stroke="#fff" stroke-width="4"/>
+            <use href="#face"/>
+            <path d="M262 146l7 15 17 1-13 11 5 17-16-9-14 10 4-17-14-11 17-2Z" fill="#ffe27a" stroke-width="4"/>
+          </g></g>
+          <g transform="translate(182 152) scale(.48)"><g class="fl" style="--d:-1s" stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
             <path d="M242 142Q268 118 292 84 302 122 284 148 300 172 294 202 262 188 240 166Z" fill="#6f8fb5"/>
             <path d="M138 88Q152 48 188 38 184 70 204 96Z" fill="#6f8fb5"/>
             <path d="M40 154C40 104 96 78 150 80 204 82 238 118 260 152 236 192 196 218 146 218 88 218 40 200 40 154Z" fill="#6f8fb5"/>
@@ -252,14 +264,30 @@ button:disabled{cursor:default;opacity:.55}
             <path d="M66 180Q90 206 118 182Z" fill="#8e1f35" stroke-width="4"/><path d="M76 184l6 8 6 -7 6 8 6 -7" fill="none" stroke="#fff" stroke-width="4"/>
             <path d="M168 128v22M182 126v24M196 128v20" fill="none" stroke-width="4"/>
             <g stroke="none"><ellipse cx="78" cy="142" rx="10" ry="13" fill="#34171b"/><ellipse cx="128" cy="142" rx="10" ry="13" fill="#34171b"/><circle cx="82" cy="137" r="4" fill="#fff"/><circle cx="132" cy="137" r="4" fill="#fff"/><ellipse cx="58" cy="162" rx="10" ry="6" fill="#ff8fb0"/><ellipse cx="148" cy="162" rx="10" ry="6" fill="#ff8fb0"/></g>
-          </g>
-          <g fill="none" stroke="#fff" stroke-width="4"><circle cx="34" cy="88" r="9"/><circle cx="52" cy="60" r="6"/><circle cx="286" cy="44" r="8"/></g>
+          </g></g>
+          <g fill="none" stroke="#fff" stroke-width="4"><circle cx="236" cy="104" r="9"/><circle cx="256" cy="76" r="6"/><circle cx="290" cy="44" r="8"/></g>
         </svg>
         <div class="txt" data-k="1"></div>
       </article>
       <article style="--pb:#5f7fd0">
-        <svg class="pic" viewBox="0 0 330 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A big whale, a middle-sized squid and a tiny fish">
-          <g stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <svg class="pic" viewBox="0 0 330 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Honey Bun as a marine biologist in a lab coat and dive mask, holding a clipboard and magnifying glass, studying a whale, a squid and a fish">
+          <path d="M-660 254H990V1200H-660Z" fill="#4a3f7a"/>
+          <g transform="translate(-2 14) scale(.56)"><g class="bounce" stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+            <use href="#hair"/>
+            <path d="M166 404V442H190V404M202 404V442H226V404" fill="#3f4f86"/>
+            <ellipse cx="172" cy="448" rx="21" ry="11" fill="#5fcdaa"/><ellipse cx="220" cy="448" rx="21" ry="11" fill="#5fcdaa"/>
+            <path d="M160 316H232C242 350 258 384 264 414H128C134 384 150 350 160 316Z" fill="#fff"/>
+            <path d="M174 314L196 354 218 314Z" fill="#5fcdaa"/><path d="M196 354V412" fill="none"/>
+            <path d="M212 382H240" fill="none" stroke-width="4"/><path d="M222 382V368" stroke="#e0244e" stroke-width="6"/>
+            <path d="M234 338Q288 350 312 316" fill="none" stroke-width="27"/><path d="M234 338Q288 350 312 316" fill="none" stroke="#fff" stroke-width="17"/><circle cx="319" cy="303" r="15" fill="#b97a50"/>
+            <path d="M320 304L338 268" stroke-width="13"/><path d="M320 304L338 268" stroke="#ffd257" stroke-width="5"/><circle cx="350" cy="242" r="27" fill="#d8f1fb"/><path d="M336 238q3 -11 14 -12" fill="none" stroke="#fff"/>
+            <g transform="rotate(-8 104 384)"><rect x="70" y="350" width="62" height="76" rx="6" fill="#d9975f"/><rect x="77" y="360" width="48" height="59" rx="2" fill="#fff" stroke-width="3"/><rect x="88" y="344" width="26" height="13" rx="4" fill="#ffe27a" stroke-width="4"/><path d="M84 374h34M84 386h24M84 398h30M84 410h12" fill="none" stroke="#5f7fd0" stroke-width="4"/></g>
+            <path d="M158 338Q126 352 126 376" fill="none" stroke-width="27"/><path d="M158 338Q126 352 126 376" fill="none" stroke="#fff" stroke-width="17"/><circle cx="124" cy="389" r="13" fill="#b97a50"/>
+            <use href="#face"/>
+            <path d="M104 178Q120 156 144 152M248 152Q272 156 288 178" fill="none" stroke-width="9"/>
+            <path d="M158 130H234Q252 130 252 150 252 174 232 174 212 174 206 164 196 156 186 164 180 174 160 174 140 174 140 150 140 130 158 130Z" fill="#ffe27a"/><path d="M160 139H232Q243 139 243 151 243 165 231 165 217 165 212 157 196 145 180 157 175 165 161 165 149 165 149 151 149 139 160 139Z" fill="#c9f0fb" stroke-width="3"/>
+          </g></g>
+          <g transform="translate(182 18) scale(.44)"><g stroke="#4a1830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
             <g class="fl">
               <path d="M250 128Q276 118 274 84 292 94 298 104 308 90 324 88 322 128 288 142 282 172 236 186Z" fill="#a9c8f5"/>
               <path d="M22 140C22 92 72 72 128 76 190 80 220 116 262 126 262 178 206 212 130 212 62 212 22 186 22 140Z" fill="#a9c8f5"/>
@@ -271,7 +299,7 @@ button:disabled{cursor:default;opacity:.55}
             </g>
             <g stroke-width="3"><path d="M250 246l14 -10v20Z" fill="#ffe27a"/><ellipse cx="236" cy="246" rx="17" ry="11" fill="#ffe27a"/><circle cx="229" cy="244" r="2" fill="#4a1830"/></g>
             <g stroke-width="4"><path d="M92 252q14 -8 24 2t24 0M92 260q14 0 24 6t22 2" fill="none" stroke="#ff8fb0" stroke-width="6"/><path d="M96 244Q66 238 40 256 66 274 96 268Z" fill="#ff8fb0"/><circle cx="84" cy="254" r="3" fill="#4a1830"/></g>
-          </g>
+          </g></g>
         </svg>
         <div class="txt" data-k="2"></div>
       </article>
@@ -311,72 +339,78 @@ button:disabled{cursor:default;opacity:.55}
     if (out) party();
   });
 
-  // trivia: a = index of the right answer
-  const T = [
-    null, // vocal stims card, drawn below
-    { q: 'Which has been on Earth the longest?',
-      o: ['Trees', 'Dinosaurs', 'Sharks'], a: 2,
-      why: 'Shark-like scales turn up in rocks about 450 million years old. The first trees came along roughly 390 million years ago, and dinosaurs only about 240 million years ago.' },
-    { q: 'Which of these grows the longest?',
-      o: ['Giant squid', 'Blue whale', 'Whale shark'], a: 1,
-      why: "The blue whale is the biggest animal known to have ever lived. Here's how long each one can get, drawn to scale:",
-      bars: [['Blue whale', 98], ['Whale shark', 60], ['Giant squid', 43], ['Orca', 32], ['Great white shark', 20], ['Vaquita, the smallest porpoise', 5]] }
+  // Trivia decks, one per tab. a = index of the right answer.
+  // Use s for a fill-in-the-blank line (_ marks the blank) or q for a question.
+  const decks = [
+    { win: 'Slay! Certified Honey Bun expert.', lose: 'Skinty! Say them all out loud and try again.', cards: [
+      { s: 'I really miss my _', o: ['waffles', 'wigga', 'wallet'], a: 1 },
+      { s: 'White people _ night', o: ['taco', 'karaoke', 'trivia'], a: 0 },
+      { s: 'Shawty a little _, she my little boo thing', o: ['smarty', 'party', 'farty'], a: 2 },
+      { s: '_ Maria', o: ['Hey', 'Santa', 'Ave'], a: 2 },
+      { s: "We's on the _ while she give me toppy", o: ['Autobahn', 'subway', 'ferry'], a: 0 },
+      { s: '_!', o: ['Skinty', 'Squinty', 'Minty'], a: 0 },
+      { s: '_', o: ['Sleigh', 'Slay', 'Soufflé'], a: 1 }
+    ] },
+    { win: 'Fin-tastic! The sharks accept you as their mermaid.', lose: 'Not bad for someone without gills. Swim back in?', cards: [
+      { q: 'Which has been on Earth the longest?', o: ['Trees', 'Dinosaurs', 'Sharks'], a: 2,
+        why: 'Shark-like scales turn up in rocks about 450 million years old. The first trees came along roughly 390 million years ago, and dinosaurs only about 240 million years ago.' },
+      { q: "What is a shark's skeleton made of?", o: ['Bone', 'Cartilage', 'Shell'], a: 1,
+        why: "It's the same bendy stuff that's in your nose and ears. Sharks don't have any true bones." },
+      { q: 'What does shark skin feel like if you rub it from tail to head?', o: ['Sandpaper', 'Jelly', 'Velvet'], a: 0,
+        why: 'The skin is covered in tiny tooth-shaped scales that point toward the tail. They help sharks slip through the water.' },
+      { q: 'Which shark is thought to live the longest?', o: ['Great white', 'Hammerhead', 'Greenland shark'], a: 2,
+        why: 'Scientists estimate that Greenland sharks can live at least 272 years. That is a lot of birthday cake.' },
+      { q: 'What does the whale shark, the biggest fish in the sea, mostly eat?', o: ['Seals', 'Plankton', 'Other sharks'], a: 1,
+        why: 'It swims along with its huge mouth open and filters out plankton, fish eggs and small fish.' }
+    ] },
+    { win: 'Perfect! Your marine biologist coat is well earned.', lose: 'Good fieldwork! Clean your goggles and go again?', cards: [
+      { q: 'Which of these grows the longest?', o: ['Giant squid', 'Blue whale', 'Whale shark'], a: 1,
+        why: "The blue whale is the biggest animal known to have ever lived. Here's about how long each one can get, drawn to scale:",
+        bars: [['Blue whale', 98], ['Whale shark', 60], ['Giant squid', 43], ['Orca', 32], ['Great white shark', 20], ['Vaquita, the smallest porpoise', 5]] },
+      { q: "About how much does a blue whale's heart weigh?", o: ['4 pounds', '40 pounds', '400 pounds'], a: 2,
+        why: 'One that scientists preserved weighed about 400 pounds. Yours is well under one pound, but just as big where it counts.' },
+      { q: "How big is a giant squid's eye?", o: ['Like a grape', 'Like a golf ball', 'Like a dinner plate'], a: 2,
+        why: 'Its eyes are among the largest of any animal. They may help it spot hungry sperm whales in the dark.' },
+      { q: 'How long is a dwarf lanternshark, one of the smallest sharks?', o: ['About a pencil', 'About a skateboard', 'About a surfboard'], a: 0,
+        why: 'It grows to only about 8 inches, so it could fit in your hands. It glows in the dark, too.' },
+      { q: 'How long is a blue whale on the day it is born?', o: ['About 5 feet', 'About 12 feet', 'About 25 feet'], a: 2,
+        why: 'A newborn is already longer than a full-grown great white shark.' }
+    ] }
   ];
+  const barRows = b => `<ul class="bars">${b.map(([n, f]) => `<li><div><span>${n}</span><b>${f} ft</b></div><i style="width:${f / .98}%"></i></li>`).join('')}</ul>`;
   document.querySelectorAll('.txt').forEach(box => {
-    const k = +box.dataset.k, t = T[k];
-    if (!t) return;
-    box.innerHTML = `<h3>${t.q}</h3><div class="opts">${t.o.map((o, n) => `<button type="button" id="t${k}-${n}">${o}</button>`).join('')}</div><div class="why" aria-live="polite"></div>`;
-    const bs = [...box.querySelectorAll('button')];
-    bs.forEach((b, n) => b.addEventListener('click', () => {
-      const right = n === t.a;
-      bs.forEach(x => { x.disabled = true; });
-      bs[t.a].classList.add('hit');
-      if (!right) b.classList.add('miss');
-      box.querySelector('.why').innerHTML = `<p><b>${right ? 'Yes!' : `The answer: ${t.o[t.a].toLowerCase()}.`}</b> ${t.why}</p>` +
-        (t.bars ? `<ul class="bars">${t.bars.map(([n, f]) => `<li><div><span>${n}</span><b>${f} ft</b></div><i style="width:${f / .98}%"></i></li>`).join('')}</ul>` : '');
-      if (right) party(24);
-    }));
+    const d = +box.dataset.k, { win, lose, cards } = decks[d];
+    let at = 0, score = 0, marks = [];
+    const dots = () => `<div class="dots" aria-hidden="true">${cards.map((_, n) => `<i class="${marks[n] || (n === at ? 'now' : '')}"></i>`).join('')}</div>`;
+    const draw = () => {
+      if (at >= cards.length) {
+        const all = score === cards.length;
+        box.innerHTML = `${dots()}<h3>You got ${score} of ${cards.length}.</h3><p>${all ? win : lose}</p><button type="button" class="red" id="d${d}-next">Play again</button>`;
+        $(`d${d}-next`).addEventListener('click', () => { at = score = 0; marks = []; draw(); });
+        if (all) party();
+        return;
+      }
+      const c = cards[at];
+      const ask = c.s ? `“${c.s.replace('_', '<span class="blank" aria-label="blank">&nbsp;</span>')}”` : c.q;
+      box.innerHTML = `${dots()}<p class="count">${c.s ? 'Fill in the blank,' : 'Question'} ${at + 1} of ${cards.length}</p><h3>${ask}</h3><div class="opts">${c.o.map((o, n) => `<button type="button" id="d${d}-${n}">${o}</button>`).join('')}</div><div class="why" aria-live="polite"></div><button type="button" class="red" id="d${d}-next" disabled>${at < cards.length - 1 ? 'Next' : 'See my score'}</button>`;
+      const bs = [...box.querySelectorAll('.opts button')], next = $(`d${d}-next`);
+      bs.forEach((b, n) => b.addEventListener('click', () => {
+        const right = n === c.a;
+        if (right) { score++; party(24); } else b.classList.add('miss');
+        marks[at] = right ? 'ok' : 'no';
+        bs.forEach(x => { x.disabled = true; });
+        bs[c.a].classList.add('hit');
+        const blank = box.querySelector('.blank');
+        if (blank) { blank.textContent = c.o[c.a]; blank.classList.add('full'); blank.removeAttribute('aria-label'); }
+        box.querySelector('.why').innerHTML = `<p><b>${right ? 'Yes!' : `Nope, it's “${c.o[c.a]}”.`}</b> ${c.why || ''}</p>${c.bars ? barRows(c.bars) : ''}`;
+        box.querySelector('.dots').outerHTML = dots();
+        next.disabled = false;
+        next.focus({ preventScroll: true });
+      }));
+      next.addEventListener('click', () => { at++; draw(); });
+    };
+    draw();
   });
-
-  // vocal stims: fill in the blank. _ marks the blank, a = index of the right answer
-  const V = [
-    { s: 'I really miss my _', o: ['waffles', 'wigga', 'wallet'], a: 1 },
-    { s: 'White people _ night', o: ['taco', 'karaoke', 'trivia'], a: 0 },
-    { s: 'Shawty a little _, she my little boo thing', o: ['smarty', 'party', 'farty'], a: 2 },
-    { s: '_!', o: ['Skinty', 'Squinty', 'Minty'], a: 0 },
-    { s: '_', o: ['Sleigh', 'Slay', 'Soufflé'], a: 1 }
-  ];
-  const vbox = document.querySelector('.txt[data-k="0"]');
-  let vi = 0, vs = 0, vm = [];
-  const vdots = () => `<div class="dots" aria-hidden="true">${V.map((_, n) => `<i class="${vm[n] || (n === vi ? 'now' : '')}"></i>`).join('')}</div>`;
-  const vdraw = () => {
-    if (vi >= V.length) {
-      vbox.innerHTML = `${vdots()}<h3>You got ${vs} of ${V.length}.</h3><p>${vs === V.length ? 'Slay! Certified Honey Bun expert.' : 'Skinty! Say them all out loud and try again.'}</p><button type="button" class="red" id="v-next">Play again</button>`;
-      $('v-next').addEventListener('click', () => { vi = vs = 0; vm = []; vdraw(); });
-      if (vs === V.length) party();
-      return;
-    }
-    const v = V[vi];
-    vbox.innerHTML = `${vdots()}<p class="count">Fill in the blank, ${vi + 1} of ${V.length}</p><h3>“${v.s.replace('_', '<span class="blank" id="v-blank" aria-label="blank">&nbsp;</span>')}”</h3><div class="opts">${v.o.map((o, n) => `<button type="button" id="v-${n}">${o}</button>`).join('')}</div><div class="why" id="v-why" aria-live="polite"></div><button type="button" class="red" id="v-next" disabled>${vi < V.length - 1 ? 'Next' : 'See my score'}</button>`;
-    const bs = [...vbox.querySelectorAll('.opts button')];
-    bs.forEach((b, n) => b.addEventListener('click', () => {
-      const right = n === v.a;
-      if (right) { vs++; party(24); } else b.classList.add('miss');
-      vm[vi] = right ? 'ok' : 'no';
-      bs.forEach(x => { x.disabled = true; });
-      bs[v.a].classList.add('hit');
-      const blank = $('v-blank');
-      blank.textContent = v.o[v.a];
-      blank.classList.add('full');
-      blank.removeAttribute('aria-label');
-      $('v-why').innerHTML = `<p><b>${right ? 'Yes!' : `Nope, it's “${v.o[v.a]}”.`}</b></p>`;
-      vbox.querySelector('.dots').outerHTML = vdots();
-      $('v-next').disabled = false;
-      $('v-next').focus({ preventScroll: true });
-    }));
-    $('v-next').addEventListener('click', () => { vi++; vdraw(); });
-  };
-  vdraw();
 
   // swipe, tabs, arrows
   const slides = $('slides'), tabs = [...$('tabs').children];
