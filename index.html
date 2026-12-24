@@ -6,7 +6,7 @@
     <title>Happy Birthday Honey Bun!</title>
     <meta
       name="claude:search"
-      content="An illustrated birthday card website for Honey Bun. A cute chibi artist with brown skin and a sporty ponytail paints a birthday cake at her easel. Swipe through three trivia cards: a fill-in-the-blank vocal stims game, sharks, and cybersecurity basics. Pink, playful and hand-drawn in style."
+      content="An illustrated birthday card website for Honey Bun. A cute chibi artist with brown skin and a sporty ponytail paints a birthday cake at her easel. Swipe through four trivia cards: facts about Honey Bun, a fill-in-the-blank vocal stims game, sharks, and cybersecurity basics. Pink, playful and hand-drawn in style."
     />
     <meta property="og:title" content="Happy Birthday Honey Bun!" />
     <meta
@@ -238,6 +238,14 @@
         background: var(--red);
         border-color: var(--red);
         color: var(--onred);
+      }
+      @media (max-width: 760px) {
+        .tabs {
+          flex-wrap: wrap;
+        }
+        .tabs button {
+          flex-basis: calc(50% - 4px);
+        }
       }
       .slides {
         display: flex;
@@ -842,10 +850,11 @@
         <h2>Honey Bun trivia</h2>
         <div class="tabs" id="tabs">
           <button type="button" id="tab-0" aria-current="true">
-            Vocal stims
+            All about her
           </button>
-          <button type="button" id="tab-1">Sharks</button>
-          <button type="button" id="tab-2">Cybersecurity</button>
+          <button type="button" id="tab-1">Vocal stims</button>
+          <button type="button" id="tab-2">Sharks</button>
+          <button type="button" id="tab-3">Cybersecurity</button>
         </div>
         <div
           class="slides"
@@ -854,6 +863,148 @@
           role="group"
           aria-label="Trivia cards"
         >
+          <article style="--pb: #ffb3c9">
+            <svg
+              class="pic"
+              viewBox="0 0 330 290"
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+              aria-label="Honey Bun in a sleek black dress and gold birthday crown, holding a sparkler beside question mark balloons and wrapped presents"
+            >
+              <g
+                transform="translate(-8 -14) scale(.62)"
+                stroke="#4a1830"
+                stroke-width="5"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <g class="bounce">
+                  <use href="#hair" />
+                  <path
+                    d="M158 334Q120 362 126 440"
+                    fill="none"
+                    stroke-width="27"
+                  />
+                  <path
+                    d="M158 334Q120 362 126 440"
+                    fill="none"
+                    stroke="#c98e66"
+                    stroke-width="17"
+                  />
+                  <path
+                    d="M234 334Q290 354 316 316"
+                    fill="none"
+                    stroke-width="27"
+                  />
+                  <path
+                    d="M234 334Q290 354 316 316"
+                    fill="none"
+                    stroke="#c98e66"
+                    stroke-width="17"
+                  />
+                  <path
+                    d="M168 314H224Q242 320 240 336L234 356H158L152 336Q150 320 168 314Z"
+                    fill="#c98e66"
+                  />
+                  <path
+                    d="M172 348L176 316M220 348L216 316"
+                    fill="none"
+                    stroke="#1b1920"
+                    stroke-width="6"
+                  />
+                  <path
+                    d="M158 346Q178 338 196 345Q214 338 234 346C236 366 224 380 224 394C228 420 246 440 250 500H142C146 440 164 420 168 394C168 380 156 366 158 346Z"
+                    fill="#1b1920"
+                  />
+                  <path
+                    d="M218 356Q206 382 208 402Q212 418 222 432M174 358Q180 374 180 388"
+                    fill="none"
+                    stroke="#5d5970"
+                    stroke-width="5"
+                  />
+                  <path
+                    d="M170 392Q196 400 222 392"
+                    fill="none"
+                    stroke="#ffd257"
+                    stroke-width="6"
+                  />
+                  <path
+                    d="M178 319Q196 336 214 319"
+                    fill="none"
+                    stroke="#ffd257"
+                    stroke-width="4"
+                  />
+                  <path
+                    d="M321 322V250"
+                    fill="none"
+                    stroke="#5d5970"
+                    stroke-width="6"
+                  />
+                  <path
+                    d="M321 206V192M321 262V276M349 234H363M301 214L291 204M341 214L351 204M301 254L291 264M341 254L351 264"
+                    fill="none"
+                    stroke="#e0244e"
+                    stroke-width="5"
+                  />
+                  <g transform="translate(321 234) scale(2)">
+                    <use
+                      class="fl"
+                      href="#sp"
+                      fill="#ffd257"
+                      stroke-width="2"
+                    />
+                  </g>
+                  <circle cx="321" cy="306" r="15" fill="#c98e66" />
+                  <use href="#face" />
+                  <path
+                    d="M178 160L170 112L193 134L212 98L231 134L254 112L246 160Q212 149 178 160Z"
+                    fill="#ffd257"
+                  />
+                  <path d="M212 126v10" stroke="#e0244e" stroke-width="9" />
+                </g>
+              </g>
+              <g
+                stroke="#4a1830"
+                stroke-width="3"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M228 76Q236 110 262 138M264 70Q266 106 262 138M300 76Q290 110 262 138"
+                  fill="none"
+                  stroke-width="2"
+                />
+                <g
+                  font-family="'Mochiy Pop One',system-ui,sans-serif"
+                  font-size="50"
+                  text-anchor="middle"
+                  fill="#ffd257"
+                  stroke-width="7"
+                  paint-order="stroke"
+                >
+                  <text class="fl" x="228" y="74">?</text>
+                  <text class="fl" style="--d: -1s" x="264" y="66">?</text>
+                  <text class="fl" style="--d: -2s" x="300" y="74">?</text>
+                </g>
+                <path d="M-660 250H990V1200H-660Z" fill="#cdb8f2" />
+                <path d="M207 212H255V256H207Z" fill="#a98be0" />
+                <path d="M202 200H260V214H202Z" fill="#c3abef" />
+                <path d="M226 200H236V256H226Z" fill="#ffd257" />
+                <path
+                  d="M231 199Q212 196 214 184Q226 180 231 199Q236 180 248 184Q250 196 231 199Z"
+                  fill="#ffd257"
+                />
+                <path d="M268 230H312V256H268Z" fill="#9fe3cc" />
+                <path d="M264 219H316V232H264Z" fill="#c9efe3" />
+                <path d="M285 219H295V256H285Z" fill="#e0244e" />
+                <path
+                  d="M290 218Q273 215 275 204Q286 200 290 218Q294 200 305 204Q307 215 290 218Z"
+                  fill="#e0244e"
+                />
+              </g>
+            </svg>
+            <div class="txt" data-k="0"></div>
+          </article>
           <article style="--pb: #ffe27a">
             <svg
               class="pic"
@@ -887,7 +1038,7 @@
                 stroke-linecap="round"
               />
             </svg>
-            <div class="txt" data-k="0"></div>
+            <div class="txt" data-k="1"></div>
           </article>
           <article style="--pb: #8fd3ee">
             <svg
@@ -1028,7 +1179,7 @@
                 <circle cx="290" cy="44" r="8" />
               </g>
             </svg>
-            <div class="txt" data-k="1"></div>
+            <div class="txt" data-k="2"></div>
           </article>
           <article style="--pb: #33284f">
             <svg
@@ -1206,7 +1357,7 @@
                 </g>
               </g>
             </svg>
-            <div class="txt" data-k="2"></div>
+            <div class="txt" data-k="3"></div>
           </article>
         </div>
       </div>
@@ -1235,6 +1386,53 @@
         // Trivia decks, one per tab. a = index of the right answer.
         // Use s for a fill-in-the-blank line (_ marks the blank) or q for a question.
         const decks = [
+          {
+            win: "Perfect score! You know Honey Bun inside out.",
+            lose: "Honey Bun is judging you with those lashes. Try again?",
+            cards: [
+              {
+                q: "What is Honey Bun's favorite number?",
+                o: ["7", "88", "888"],
+                a: 2,
+                why: "Eight is a lucky number in Chinese culture because it sounds like the word for getting rich. Three of them is just good planning.",
+              },
+              {
+                q: "What is her favorite fruit?",
+                o: ["Mango", "Mangosteen", "Dragon fruit"],
+                a: 1,
+                why: "It's often called the queen of fruits. Fitting.",
+              },
+              {
+                q: "Which ice cream flavor does she go for?",
+                o: ["Salted caramel", "Mint choc chip", "Vanilla"],
+                a: 0,
+                why: "Sweet with a little bit of salty.",
+              },
+              {
+                q: "What is her favorite drink?",
+                o: ["Bubble tea", "Coffee", "A cocktail", "Lemonade"],
+                a: 3,
+                why: "When life gives her lemons, she's thrilled.",
+              },
+              {
+                q: "What did she study at uni?",
+                o: [
+                  "Marine biology",
+                  "Professional accounting",
+                  "Computer science",
+                  "Fine art",
+                ],
+                a: 1,
+                why: "So she knows exactly how much you owe her.",
+              },
+              {
+                q: "Which of these is she NOT allergic to?",
+                o: ["Chicken", "Shellfish", "Peanut", "Mangosteen"],
+                a: 3,
+                why: "She's allergic to chicken, egg, shellfish and peanut. So put down the satay chicken skewers.",
+              },
+            ],
+          },
           {
             win: "Slay! Certified Honey Bun expert.",
             lose: "Skinty! Say them all out loud and try again.",
